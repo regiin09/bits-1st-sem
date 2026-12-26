@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML Topic 1: Introduction to Machine Learning</title><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><button id="menu" aria-expanded="false" aria-controls="side">Topics</button><a href="index.html">ML notes</a></header>
+<nav id="side" aria-label="Topics"><p>ML notes</p><a href="../index.html"><span>← All subjects</span></a><a href="index.html"><span>Contents</span></a>
+<a href="topic1.html" aria-current="page" data-l="1"><b>1</b><span>Introduction to ML</span></a>
+<a href="topic2.html" data-l="2"><b>2</b><span>Workflow and data preprocessing</span></a>
+<a href="topic3.html" data-l="3"><b>3</b><span>Linear regression</span></a>
+<a href="topic4.html" data-l="4"><b>4</b><span>Overfitting and regularisation</span></a>
+<a href="topic5.html" data-l="5"><b>5</b><span>Logistic regression</span></a>
+<a href="topic6.html" data-l="6"><b>6</b><span>Classifier evaluation</span></a>
+<a href="topic7.html" data-l="7"><b>7</b><span>Decision trees</span></a>
+<a href="guide.html"><span>Question paper guide</span></a>
+<a href="formulas.html"><span>Formulas to memorise</span></a></nav>
+<main><article><h1>ML Topic 1: Introduction to Machine Learning</h1>
+<p>These notes start each topic from its exam question: what is asked, what to do, and what to write for the marks. This topic is <strong>short and low weight</strong>, so read it once, fast, and spend your time on Topic 2.</p>
+<p><strong>In one line:</strong> machine learning is a program that <strong>learns from data (E)</strong> to do a task (T), and we <strong>measure (P)</strong> how much it improves.</p>
+<h2 id="s1">What the exam asks from this topic</h2>
+<p>The introduction question is small (usually 2 to 4 marks) and often sits inside Q1. The same two or three ideas come back every year.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Question</th>
+<th>Where</th>
+<th>Seen in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>🔴 High</td>
+<td>Give <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> for a problem (Mitchell&#39;s definition)</td>
+<td>Section 1</td>
+<td>2023 regular, 2024 makeup</td>
+</tr>
+<tr>
+<td>🔴 High</td>
+<td>Name the type of learning for a scenario, and justify</td>
+<td>Section 3</td>
+<td>2024 regular, 2023 regular (Go)</td>
+</tr>
+<tr>
+<td>🟡 Medium</td>
+<td>Classification or regression? Pick the right one and say why</td>
+<td>Section 3</td>
+<td>2023 regular, 2024 makeup</td>
+</tr>
+<tr>
+<td>🟢 Lower</td>
+<td>Batch vs online, instance-based vs model-based</td>
+<td>Section 4</td>
+<td>Short theory, not asked directly in the recent papers</td>
+</tr>
+<tr>
+<td>🟢 Lower</td>
+<td>ML workflow steps, accuracy vs interpretability</td>
+<td>Section 5</td>
+<td>Not asked directly in the recent papers</td>
+</tr>
+</tbody></table></div>
+<h2 id="s2">1. What is machine learning?</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> <em>(2023 regular, 2024 makeup)</em> &quot;Tom Mitchell defined ML as: a computer program is said to learn from experience E with respect to some task T and some performance measure P, if its performance on T, as measured by P, improves with experience E. You give a learning algorithm a lot of historical weather data to predict whether the weather will be Sunny, Windy or Rainy. What is E, T and P? Name two performance measures.&quot;</p>
+<p><strong>What to do:</strong> Write the three letters on three lines. Make <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> a <strong>number you can compute</strong>. Make <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> the <strong>actual recorded data</strong>.</p>
+</blockquote>
+<p>Two definitions to know:</p>
+<ul>
+<li><strong>General:</strong> the field of study that gives computers the ability to learn <strong>without being explicitly programmed</strong>.</li>
+<li><strong>Mitchell (engineering):</strong> a program learns from experience <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> on task <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> with performance measure <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> if its performance on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>, measured by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>, <strong>improves with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></strong>.</li>
+</ul>
+<p><strong>Hook: &quot;learns from E, improves with E&quot;.</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> opens the sentence and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> closes it. The word that makes it a definition is <strong>improves</strong>. If you only list <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>, you have not defined learning.</p>
+<h3>The three letters, in plain words</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Means</th>
+<th>Must be</th>
+<th>Not this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> (task)</td>
+<td>What the program must do</td>
+<td>A clear job: classify, predict, play</td>
+<td>&quot;Learning&quot;</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> (performance)</td>
+<td>How we <strong>score</strong> it</td>
+<td>A <strong>number you can compute</strong></td>
+<td>&quot;How well it works&quot;</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> (experience)</td>
+<td>The <strong>data</strong> it learns from</td>
+<td>Recorded data, with labels if supervised</td>
+<td>&quot;Learning to drive&quot;</td>
+</tr>
+</tbody></table></div>
+<p><strong>Steps for the weather question</strong></p>
+<ol>
+<li>Task: what is the output? A weather type from three choices. So <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = classify the weather as Sunny, Windy or Rainy for given input values.</li>
+<li>Score: how do we count success? The share of days it gets right. So <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = <strong>% of new days classified correctly</strong> (accuracy). Another measure: precision or recall.</li>
+<li>Data: what does it learn from? <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> = <strong>a database of past days: temperature, pressure, humidity, wind, with the weather that happened</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Answer:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> = classify weather as Sunny / Windy / Rainy. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> = % of days correctly classified (accuracy; also precision, recall, F-score). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> = historical weather records with the observed weather.</p>
+</blockquote>
+<p><strong>Bland vs precise.</strong> Bland answers lose marks.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bland</th>
+<th>Precise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></td>
+<td>&quot;driving the car&quot;</td>
+<td>Drive on public four-lane highways using vision sensors</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></td>
+<td>&quot;how well it drives&quot;</td>
+<td><strong>Average distance travelled before an error</strong></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></td>
+<td>&quot;experience of driving&quot;</td>
+<td><strong>Camera images and steering commands recorded from a human driver</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Common mistake:</strong> writing &quot;accuracy&quot; for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> in a <strong>regression</strong> problem. For a number (rainfall in mm) use an error measure: MSE or <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>. For a category, use accuracy, precision, recall.</p>
+<div class="qc"><p><strong>Quick check 1.</strong> Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> for &quot;predict whether a customer will cancel a subscription&quot;.</p><details class="ans"><summary>Show answer</summary><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>: classify each customer as cancel or stay. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>: % of customers correctly classified (or recall on the ones who cancel). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>: past customer records, each labelled cancelled or stayed.</div></details></div>
+<h2 id="s3">2. Traditional programming vs ML, and when to use ML</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> Why is the program the <em>output</em> in ML but the <em>input</em> in traditional programming? Or: give two situations where ML is a good choice and one where it is not.</p>
+<p><strong>What to do:</strong> Draw the two arrows. Then give the three reasons to use ML.</p>
+</blockquote>
+<pre><code>Traditional programming:   Data + Program  --&gt;  Computer  --&gt;  Output
+Machine learning:          Data + Output   --&gt;  Computer  --&gt;  Program (the model)
+</code></pre>
+<p>In traditional code a person writes the rules. In ML the computer finds the rules from examples. A spam filter by hand needs a long list of rules (&quot;4U&quot;, &quot;credit card&quot;, &quot;free&quot;), and spammers change their words. An ML filter learns the word patterns from emails and can be <strong>re-trained</strong> when spam changes.</p>
+<p><strong>Use ML when:</strong></p>
+<ol>
+<li><strong>No human expertise exists</strong> (navigating on Mars).</li>
+<li><strong>People cannot explain what they know</strong> (reading handwriting, recognising a face).</li>
+<li><strong>The model must be customised</strong> (personalised medicine).</li>
+</ol>
+<p><strong>Do not use ML</strong> when a fixed rule or formula works, for example payroll arithmetic. There is nothing to learn.</p>
+<div class="qc"><p><strong>Quick check 2.</strong> A bank wants a program to add 18% tax to every bill. Should it use ML? One line why.</p><details class="ans"><summary>Show answer</summary><div>No. The rule is fixed (bill <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mtext> </mtext><mn>1.18</mn></mrow><annotation encoding="application/x-tex">\times\,1.18</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.18</span></span></span></span>), so there is nothing to learn. Ordinary code is exact and simpler.</div></details></div>
+<h2 id="s4">3. Types of learning</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> <em>(2024 regular)</em> &quot;For each problem, give the most suitable type of learning (supervised, unsupervised, reinforcement) and justify.&quot; Four scenarios follow.</p>
+<p><strong>What to do:</strong> Ask one question: <strong>what does the data look like?</strong> Then use the quick test.</p>
+</blockquote>
+<h3>The quick test</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What the data has</th>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inputs <strong>and a label that is a category</strong></td>
+<td>Supervised, <strong>classification</strong></td>
+<td>spam / not spam, positive / negative / neutral</td>
+</tr>
+<tr>
+<td>Inputs <strong>and a label that is a number</strong></td>
+<td>Supervised, <strong>regression</strong></td>
+<td>house price, insurance claim amount</td>
+</tr>
+<tr>
+<td>Inputs <strong>and no label</strong></td>
+<td>Unsupervised, <strong>clustering</strong></td>
+<td>customer groups, DNA patterns</td>
+</tr>
+<tr>
+<td>An <strong>agent acts, and gets reward or penalty later</strong></td>
+<td>Reinforcement</td>
+<td>self-driving car, game player</td>
+</tr>
+<tr>
+<td>A <strong>few labels and many unlabelled</strong> examples</td>
+<td>Semi-supervised</td>
+<td>label one face, the rest are grouped</td>
+</tr>
+</tbody></table></div>
+<p><strong>One sentence to say:</strong> category label means classification, number label means regression, no label means clustering.</p>
+<p><strong>Steps for the 2024 regular paper</strong></p>
+<ol>
+<li>&quot;A self-driving car improves through interaction with the environment and feedback from outcomes.&quot; Feedback comes after actions: <strong>reinforcement</strong>.</li>
+<li>&quot;Predict whether a review is positive, negative or neutral from labelled reviews.&quot; Labels are categories: <strong>supervised, classification</strong>.</li>
+<li>&quot;Find hidden patterns in unlabelled DNA codes, cluster similar ones.&quot; No labels: <strong>unsupervised, clustering</strong>.</li>
+<li>&quot;Predict the amount of insurance claim from age, history, vehicle.&quot; The label is a number: <strong>supervised, regression</strong>.</li>
+</ol>
+<p><strong>Go (2023 regular).</strong> The first version learned from human games: <strong>supervised</strong>. The second learned from rewards playing itself: <strong>reinforcement</strong>.</p>
+<p><strong>Common mistake:</strong> calling &quot;predict a rating from 1 to 5&quot; regression without comment. If the ratings are separate categories it is classification. State your assumption in one line.</p>
+<p><strong>Unsupervised, in one breath.</strong> Clustering keeps <strong>distances inside a cluster small</strong> and <strong>between clusters large</strong>. k-means moves <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> centres; hierarchical clustering merges the closest clusters into a dendrogram. PCA is unsupervised too but cuts <strong>columns</strong>.</p>
+<div class="qc"><p><strong>Quick check 3.</strong> Classify each: (a) predict tomorrow&#39;s electricity demand in MW; (b) group shoppers by buying habits; (c) a robot vacuum that is rewarded for cleaning and penalised for bumping.</p><details class="ans"><summary>Show answer</summary><div>(a) Supervised, <strong>regression</strong> (the label is a number). (b) <strong>Unsupervised</strong>, clustering (no label). (c) <strong>Reinforcement</strong> (reward and penalty after actions).</div></details></div>
+<h2 id="s5">4. How the data arrives, and how the model predicts</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> Explain batch, mini-batch and online learning. Or: how is instance-based learning different from model-based?</p>
+<p><strong>What to do:</strong> Give one picture and one example for each.</p>
+</blockquote>
+<p><strong>Batch, mini-batch, online</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Learns from</th>
+<th>New data arrives</th>
+<th>Picture</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Batch</strong></td>
+<td><strong>All</strong> the data at once, then stops</td>
+<td><strong>Retrain from scratch</strong> on everything</td>
+<td>A textbook: if it changes, re-read the whole book</td>
+</tr>
+<tr>
+<td><strong>Mini-batch</strong></td>
+<td>A small chunk at a time</td>
+<td>Moves on to the next chunk</td>
+<td>One model, updated after each chunk</td>
+</tr>
+<tr>
+<td><strong>Online</strong></td>
+<td><strong>One example</strong> at a time, never stops</td>
+<td><strong>Updates straight away</strong></td>
+<td>A newspaper: read today&#39;s news today</td>
+</tr>
+</tbody></table></div>
+<p><em>Numbers:</em> 100 examples, then a 101st arrives. Batch retrains on all 101. Online updates with the one new example. Online learning has a <strong>learning rate</strong>: high adapts fast but forgets old data; low adapts slowly but ignores noise.</p>
+<p><strong>Instance-based vs model-based</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>What it does</th>
+<th>Example</th>
+<th>Keeps the data?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Instance-based</strong></td>
+<td><strong>Memorises</strong> the examples, compares a new point with the most similar stored ones</td>
+<td>k-NN</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Model-based</strong></td>
+<td><strong>Fits a formula</strong>, then predicts from the formula</td>
+<td>Linear regression</td>
+<td>No, it can be thrown away</td>
+</tr>
+</tbody></table></div>
+<p><em>k-NN example:</em> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>. A new fruit is closest to 2 apples and 1 orange. The majority is apple, so the answer is <strong>apple</strong>. No real training step.</p>
+<div class="qc"><p><strong>Quick check 4.</strong> A spam filter must adapt every day as new emails arrive. Batch or online? Why?</p><details class="ans"><summary>Show answer</summary><div><strong>Online.</strong> New data comes every day and the model must update straight away. Batch would need a full retrain each time.</div></details></div>
+<h2 id="s6">5. The workflow and the trade-off diagram</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> List the steps of an ML project. Or: which models are easy to explain and which are most accurate?</p>
+<p><strong>What to do:</strong> Write the seven steps in order and say that the last one <strong>loops back</strong>.</p>
+</blockquote>
+<p><strong>The ML workflow (7 steps)</strong></p>
+<ol>
+<li><strong>Should I use ML?</strong> Is there a pattern? Can I solve it with a formula? Do I have data?</li>
+<li><strong>Gather and organise data.</strong></li>
+<li><strong>Pre-process:</strong> clean, visualise. (This is Topic 2.)</li>
+<li><strong>Choose the model, the loss and the regularisation.</strong></li>
+<li><strong>Optimise</strong> (find the best parameters).</li>
+<li><strong>Tune hyper-parameters.</strong></li>
+<li><strong>Analyse performance and mistakes</strong>, then go back to step 5 or step 3.</li>
+</ol>
+<p>Hook: <em>Should I, data, clean, model, optimise, tune, analyse, and loop.</em></p>
+<p><strong>The trade-off: as accuracy goes up, interpretability usually goes down.</strong></p>
+<pre><code> High interpretability (easy to explain)
+   |  Lasso, linear / logistic regression,
+   |  decision trees, naive Bayes
+   |        bagging, splines, nearest neighbours
+   |                          random forest (good on both)
+   |                              boosting, SVM,
+   |                              neural nets, deep learning
+ Low interpretability  ---------- accuracy ----------&gt;  high
+</code></pre>
+<p>Simple models can be explained but may miss patterns. Complex models are accurate but are black boxes. The slide warns the placement is rough opinion.</p>
+<div class="qc"><p><strong>Quick check 5.</strong> Which is easier to explain to a customer: a decision tree or a deep neural net? Which usually has higher accuracy?</p><details class="ans"><summary>Show answer</summary><div>The decision tree is easier to explain (you can read the rules). The deep neural net usually has higher accuracy but is a black box.</div></details></div>
+<h2 id="s7">Practice problems</h2><p>Work each one on paper first, then open the answer.</p><ol class="prac"><li><strong>(2023 regular, 2024 makeup)</strong> You give a learning algorithm historical weather data to predict Sunny, Windy or Rainy. Give <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>, and name two performance measures. For predicting tomorrow&#39;s rainfall in mm, which type of learning fits, and name two suitable measures?<details class="ans"><summary>Show answer</summary><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>: classify the weather as Sunny, Windy or Rainy. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>: % of new days classified correctly (accuracy); also precision, recall, F-score. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>: historical weather data with the observed weather. Rainfall in mm is a number, so <strong>supervised regression</strong>, because the target is continuous. Measures: MSE and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>.</div></details></li><li><strong>(2024 regular)</strong> Give the type of learning, with a reason: (a) a car learns to drive from feedback on its driving outcomes; (b) predict positive, negative or neutral for labelled product reviews; (c) cluster unlabelled DNA codes; (d) predict the yearly insurance claim amount from age, driving history and vehicle type.<details class="ans"><summary>Show answer</summary><div>(a) Reinforcement: learns from feedback after actions. (b) Supervised classification: labelled data with category labels. (c) Unsupervised clustering: no labels. (d) Supervised regression: the label (amount) is a number.</div></details></li><li><strong>(2023 regular)</strong> A Go program first learned from many hours of human games and a second version learned by getting rewards while playing against itself. Describe the change in learning approach.<details class="ans"><summary>Show answer</summary><div>The first version is <strong>supervised</strong> (it learned from labelled human moves). The second is <strong>reinforcement</strong> (it learned from reward by playing itself).</div></details></li><li>Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> for a robot that sorts parcels into bins.<details class="ans"><summary>Show answer</summary><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>: place each parcel in the correct bin. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>: % of parcels placed correctly (or error rate). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>: parcels sorted so far, each with its correct bin or feedback.</div></details></li><li>Explain, with one example each, batch learning, online learning, instance-based learning and model-based learning.<details class="ans"><summary>Show answer</summary><div>Batch: learns from all data at once, retrains from scratch for new data (textbook). Online: updates on one example at a time (newspaper), e.g. a daily-updated spam filter. Instance-based: memorises examples and compares new points (k-NN). Model-based: fits a formula and predicts from it (linear regression).</div></details></li><li>Give two situations where ML is a good choice and one where it is not.<details class="ans"><summary>Show answer</summary><div>Good: no human expertise (Mars navigation); experts cannot explain their skill (handwriting); needs customising (personalised medicine). Not good: a fixed formula works (payroll arithmetic).</div></details></li></ol><label class="done"><input type="checkbox" data-done="1"> I have finished Topic 1</label><nav class="pager" aria-label="Previous and next"><a href="index.html">← Contents</a><a class="nx" href="topic2.html">Topic 2: Workflow and data preprocessing →</a></nav></article></main><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">What the exam asks from this topic</a><a href="#s2">1. What is machine learning?</a><a href="#s3">2. Traditional programming vs ML, and when to use ML</a><a href="#s4">3. Types of learning</a><a href="#s5">4. How the data arrives, and how the model predicts</a><a href="#s6">5. The workflow and the trade-off diagram</a><a href="#s7">Practice problems</a></nav><script src="notes.js"></script></body></html>
