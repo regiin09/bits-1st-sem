@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNN Topic 1: Introduction to Deep Learning</title><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><button id="menu" aria-expanded="false" aria-controls="side">Topics</button><a href="index.html">DNN notes</a></header>
+<nav id="side" aria-label="Topics"><p>DNN notes</p><a href="../index.html"><span>← All subjects</span></a><a href="index.html"><span>Contents</span></a>
+<a href="topic1.html" aria-current="page" data-l="1"><b>1</b><span>Introduction to deep learning</span></a>
+<a href="topic2.html" data-l="2"><b>2</b><span>Artificial neuron and perceptron</span></a>
+<a href="topic3.html" data-l="3"><b>3</b><span>Linear regression and gradient descent</span></a>
+<a href="topic4.html" data-l="4"><b>4</b><span>Classification networks</span></a>
+<a href="topic5.html" data-l="5"><b>5</b><span>Deep feedforward networks</span></a>
+<a href="topic6.html" data-l="6"><b>6</b><span>CNN basics</span></a>
+<a href="topic7.html" data-l="7"><b>7</b><span>Deep CNNs and transfer learning</span></a>
+<a href="guide.html"><span>Question paper guide</span></a>
+<a href="formulas.html"><span>Formulas to memorise</span></a></nav>
+<main><article><h1>DNN Topic 1: Introduction to Deep Learning</h1>
+<p>These notes start from the exam question. Nothing is needed before this page.</p>
+<p><strong>In one line:</strong> deep learning is machine learning with neural networks of many layers. The layers learn useful features from raw data by themselves.</p>
+<h2 id="s1">What the exam asks from this topic</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Question</th>
+<th>Where</th>
+<th>Seen in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>🟡 Medium</td>
+<td>Why deep learning and not traditional ML, for a given company</td>
+<td>Section 2</td>
+<td>June 2026 Set 2 Q1a</td>
+</tr>
+<tr>
+<td>🟡 Medium</td>
+<td>Why are the accuracies low, and what would you build</td>
+<td>Section 5</td>
+<td>June 2026 Set 1 Q1a</td>
+</tr>
+<tr>
+<td>🟢 Lower</td>
+<td>Identify the type of task and the output layer</td>
+<td>Section 4</td>
+<td>part of most design questions</td>
+</tr>
+<tr>
+<td>🟢 Lower</td>
+<td>The four components of a learning system</td>
+<td>Section 3</td>
+<td>slides, Module 1</td>
+</tr>
+</tbody></table></div>
+<p><strong>Short of time?</strong> Read sections 2 and 4 only. This topic gave 0 marks on its own in both September 2026 papers. But &quot;which kind of problem is this?&quot; (section 4) starts almost every design question.</p>
+<h2 id="s2">1. AI, ML and DL</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> Explain the difference between AI, ML and DL.</p>
+<p><strong>What to do:</strong> say that each one sits inside the other, then give one example of each.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AI</strong></td>
+<td>Any method that makes a machine act intelligently, even fixed rules</td>
+<td>a chess program with written rules</td>
+</tr>
+<tr>
+<td><strong>ML</strong></td>
+<td>AI that learns from data</td>
+<td>a house price model</td>
+</tr>
+<tr>
+<td><strong>DL</strong></td>
+<td>ML that uses neural networks with many layers</td>
+<td>face recognition</td>
+</tr>
+</tbody></table></div>
+<p>So <strong>AI ⊃ ML ⊃ DL</strong>. All deep learning is machine learning. Not all machine learning is deep learning.</p>
+<div class="qc"><p><strong>Quick check 1.</strong> A spam filter uses 20 rules written by a person. Is it AI, ML or DL?</p><details class="ans"><summary>Show answer</summary><div>AI, but not ML or DL. The rules are written by a person, nothing is learned from data.</div></details></div>
+<h2 id="s3">2. Why deep learning, and why now</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> Explain why deep learning would be preferred over traditional ML for large-scale datasets. What advantages does it offer?</p>
+<p><strong>What to do:</strong> give four points, and connect each one to the story in the question.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Traditional ML</th>
+<th>Deep learning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Features</strong></td>
+<td>A person designs them</td>
+<td>Learned automatically</td>
+</tr>
+<tr>
+<td><strong>More data</strong></td>
+<td>Improvement stops early</td>
+<td>Keeps improving</td>
+</tr>
+<tr>
+<td><strong>Patterns</strong></td>
+<td>Simple or hand-made interactions</td>
+<td>Complex non-linear patterns</td>
+</tr>
+<tr>
+<td><strong>Data type</strong></td>
+<td>Mostly tables</td>
+<td>Also images, text and sound</td>
+</tr>
+<tr>
+<td><strong>Computer</strong></td>
+<td>A normal CPU</td>
+<td>Needs a GPU</td>
+</tr>
+<tr>
+<td><strong>Easy to explain?</strong></td>
+<td>Often yes</td>
+<td>Hard (&quot;black box&quot;)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Why now?</strong> Three things came together: big <strong>data</strong>, fast <strong>GPUs</strong>, and better <strong>algorithms</strong> (ReLU, good initialisation, dropout).</p>
+<h3>Exam question (June 2026 Set 2, Q1a)</h3>
+<blockquote>
+<p><strong>The actual question:</strong> Explain why deep learning would be preferred over traditional ML for predicting subscriber churn and platform preference with large-scale OTT subscriber datasets.</p>
+</blockquote>
+<p><strong>Answer in the story&#39;s words:</strong> (1) It learns features from raw watch history, with no hand-made columns. (2) Millions of subscribers: deep networks keep improving with more data. (3) Churn depends on combinations, such as low watch time <strong>and</strong> a price rise. Hidden layers learn them. (4) The same method handles viewing logs, text reviews and pictures.</p>
+<p><strong>When is DL a bad choice?</strong> Small tables (a few hundred rows), when you must explain each decision, or when there is no GPU. Then use logistic regression or random forest.</p>
+<p><strong>Common mistake:</strong> writing &quot;DL is always better&quot;. On a small table it often overfits.</p>
+<div class="qc"><p><strong>Quick check 2.</strong> A clinic has 150 patients and 8 columns, and the doctor must see the reason for each decision. DL or traditional ML?</p><details class="ans"><summary>Show answer</summary><div>Traditional ML, for example logistic regression or a small decision tree. The data is small and the decision must be explained.</div></details></div>
+<h2 id="s4">3. The four components</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> Name the four components of a deep learning system for this problem.</p>
+<p><strong>What to do:</strong> Data, Model, Objective function, Learning algorithm. Give the actual one for each.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Question it answers</th>
+<th>Example: digit recognition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Data</strong></td>
+<td>What do we learn from?</td>
+<td>60,000 labelled digit images</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>What turns input into output?</td>
+<td>a network 784-128-64-10</td>
+</tr>
+<tr>
+<td><strong>Objective function</strong> (loss)</td>
+<td>How wrong are we?</td>
+<td>categorical cross-entropy</td>
+</tr>
+<tr>
+<td><strong>Learning algorithm</strong></td>
+<td>How do we improve?</td>
+<td>mini-batch gradient descent</td>
+</tr>
+</tbody></table></div>
+<p>Remember: <strong>Do My Own Learning</strong>.</p>
+<p><strong>The training loop</strong> uses all four: take data → model predicts → loss measures → algorithm changes the weights → repeat.</p>
+<div class="qc"><p><strong>Quick check 3.</strong> &quot;We use mean squared error.&quot; Which component is this?</p><details class="ans"><summary>Show answer</summary><div>The objective function (loss).</div></details></div>
+<h2 id="s5">4. What kind of problem is it?</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> State the nature of the problem and choose the output layer.</p>
+<p><strong>What to do:</strong> ask what the answer looks like.</p>
+</blockquote>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>The answer is…</th>
+<th>Type</th>
+<th>Output layer</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a number</td>
+<td>Regression</td>
+<td>1 neuron, no activation</td>
+<td>house price</td>
+</tr>
+<tr>
+<td>yes or no</td>
+<td>Binary classification</td>
+<td>1 neuron, sigmoid</td>
+<td>churn or not</td>
+</tr>
+<tr>
+<td>exactly one of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></td>
+<td>Multi-class</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> neurons, softmax</td>
+<td>digit 0 to 9</td>
+</tr>
+<tr>
+<td>any number of labels</td>
+<td>Multi-label</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> neurons, sigmoid on each</td>
+<td>film genres</td>
+</tr>
+</tbody></table></div>
+<p><strong>Types of learning:</strong></p>
+<ul>
+<li><strong>Supervised:</strong> the right answers are given.</li>
+<li><strong>Unsupervised:</strong> no answers, find groups or patterns.</li>
+<li><strong>Reinforcement:</strong> act, get rewards, improve.</li>
+</ul>
+<p><strong>Which network?</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Network</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>table</td>
+<td>feedforward network (MLP)</td>
+</tr>
+<tr>
+<td>image</td>
+<td>CNN</td>
+</tr>
+<tr>
+<td>text, sound, time series</td>
+<td>RNN or transformer</td>
+</tr>
+<tr>
+<td>image and text together</td>
+<td>hybrid</td>
+</tr>
+</tbody></table></div>
+<p><strong>Common mistake:</strong> choosing softmax for a photo that can have <strong>several</strong> tags. Several labels at once means sigmoid on each.</p>
+<div class="qc"><p><strong>Quick check 4.</strong> A news article can be tagged with any of 6 topics, more than one at a time. How many output neurons, and which activation?</p><details class="ans"><summary>Show answer</summary><div>6 output neurons with sigmoid on each, because several topics can be true together.</div></details></div>
+<h2 id="s6">5. &quot;Why is the accuracy low?&quot; questions</h2>
+<blockquote>
+<p><strong>The question will look like this:</strong> Three teams get 60%, 62% and 58% on the same data. Explain why. Can it be better? Recommend a model.</p>
+<p><strong>What to do:</strong> talk about the <strong>data</strong> first, then the features, then the models. Then recommend a network with layer names, activations and loss.</p>
+</blockquote>
+<p><strong>Checklist, &quot;DIFM&quot;:</strong> <strong>D</strong>ata quality, class <strong>I</strong>mbalance, <strong>F</strong>eatures, <strong>M</strong>odel limits.</p>
+<p>The full answer is in the <a href="guide.html">guide, Q1</a>.</p>
+<p><strong>Why accuracy alone can fool you.</strong> 95 healthy and 5 sick patients. A model that always says &quot;healthy&quot; gets 95% and finds nobody. Use recall and F1.</p>
+<div class="qc"><p><strong>Quick check 5.</strong> 1,000 patients, 10 have the disease. A model says &quot;healthy&quot; for all. Accuracy? Recall?</p><details class="ans"><summary>Show answer</summary><div>Accuracy <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>990</mn><mi mathvariant="normal">/</mi><mn>1000</mn><mo>=</mo><mn>99</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">990/1000=99\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">990/1000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">99%</span></span></span></span>. Recall <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0/10=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. The accuracy looks great and the model is useless.</div></details></div>
+<h2 id="s7">Practice problems</h2><p>Work each one on paper first, then open the answer.</p><ol class="prac"><li>Put these in the right order from big to small: DL, AI, ML.<details class="ans"><summary>Show answer</summary><div>AI, ML, DL.</div></details></li><li>For each, give the type of task, the number of output neurons and the activation: (a) tomorrow&#39;s temperature, (b) cat, dog or bird, (c) fraud or not, (d) all objects present in a photo out of 20.<details class="ans"><summary>Show answer</summary><div>(a) Regression, 1 neuron, no activation. (b) Multi-class, 3 neurons, softmax. (c) Binary, 1 neuron, sigmoid. (d) Multi-label, 20 neurons, sigmoid on each.</div></details></li><li>A company has 5 million product photos and wants to sort them into 40 categories. Give four reasons to choose deep learning.<details class="ans"><summary>Show answer</summary><div>Photos are raw pixels, so features must be learned. 5 million examples are enough to train a deep network. Early layers find edges and later layers find objects. The work runs in parallel on GPUs, and a pre-trained CNN can be reused.</div></details></li><li>Name the four components for a network that predicts house prices.<details class="ans"><summary>Show answer</summary><div>Data: houses with features and known prices. Model: a feedforward network with 1 linear output. Objective: mean squared error. Learning algorithm: mini-batch gradient descent.</div></details></li><li>A colleague wants a 10-layer network for a table with 300 rows. What do you say?<details class="ans"><summary>Show answer</summary><div>It will probably overfit: far more weights than rows. Start with linear or tree models, or a very small network with regularisation, and compare on validation data.</div></details></li><li>(June 2026 Set 1, Q1a) Three different models give about 60% on patient records. Why does this suggest a data problem? Give four checks.<details class="ans"><summary>Show answer</summary><div>The models work in very different ways, so a common ceiling points to what they share: the data. Check missing or noisy values, wrong labels, class imbalance, and whether the features carry information about the disease.</div></details></li><li>A robot learns to walk by trying, falling and getting a score. Which type of learning?<details class="ans"><summary>Show answer</summary><div>Reinforcement learning: actions and rewards.</div></details></li><li>Why is feature learning useful for images?<details class="ans"><summary>Show answer</summary><div>A person cannot write a rule for every shape, light and angle. The network learns edges, then parts, then objects from the pixels.</div></details></li></ol><label class="done"><input type="checkbox" data-done="1"> I have finished Topic 1</label><nav class="pager" aria-label="Previous and next"><a href="index.html">← Contents</a><a class="nx" href="topic2.html">Topic 2: Artificial neuron and perceptron →</a></nav></article></main><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">What the exam asks from this topic</a><a href="#s2">1. AI, ML and DL</a><a href="#s3">2. Why deep learning, and why now</a><a href="#s4">3. The four components</a><a href="#s5">4. What kind of problem is it?</a><a href="#s6">5. &quot;Why is the accuracy low?&quot; questions</a><a href="#s7">Practice problems</a></nav><script src="notes.js"></script></body></html>
