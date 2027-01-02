@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Timetable: tonight and exam morning</title><link rel="stylesheet" href="style.css"><style>.tt td:first-child{white-space:nowrap}.tt td{line-height:1.8}.tt input{width:18px;height:18px;vertical-align:-3px}@media(max-width:700px){.tt thead{display:none}.tt tr,.tt td{display:block}.tt tr{border:1px solid var(--line);margin:0 0 14px;padding:6px 10px}.tt td{border:0;padding:4px 0}.tt td:nth-child(3)::before{content:"Learn first";display:block;font-weight:600}.tt td:nth-child(4)::before{content:"Then solve";display:block;font-weight:600}}</style></head>
+<title>DNN timetable: tonight and exam morning</title><link rel="stylesheet" href="style.css"><style>.tt td:first-child{white-space:nowrap}.tt td{line-height:1.8}.tt input{width:18px;height:18px;vertical-align:-3px}@media(max-width:700px){.tt thead{display:none}.tt tr,.tt td{display:block}.tt tr{border:1px solid var(--line);margin:0 0 14px;padding:6px 10px}.tt td{border:0;padding:4px 0}.tt td:nth-child(3)::before{content:none;display:block;font-weight:600}.tt td:nth-child(4)::before{content:none;display:block;font-weight:600}}.br td{background:var(--soft,transparent)}.tt{margin-bottom:10px}.br td{background:var(--soft,transparent)}.tt{margin-bottom:10px}</style></head>
 <body><header class="top"><button id="menu" aria-expanded="false" aria-controls="side">Topics</button><a href="index.html">DNN notes</a></header>
 <nav id="side" aria-label="Topics"><p>DNN notes</p><a href="../index.html"><span>← All subjects</span></a><a href="index.html"><span>Contents</span></a><a href="timetable.html" aria-current="page"><span>Today's timetable</span></a>
 <a href="topic1.html" data-l="1"><b>1</b><span>Introduction to deep learning</span></a>
@@ -10,41 +10,82 @@
 <a href="topic5.html" data-l="5"><b>5</b><span>Deep feedforward networks</span></a>
 <a href="topic6.html" data-l="6"><b>6</b><span>CNN basics</span></a>
 <a href="topic7.html" data-l="7"><b>7</b><span>Deep CNNs and transfer learning</span></a>
+<a href="priority.html"><span>Priority plan</span></a>
 <a href="guide.html"><span>Question paper guide</span></a>
 <a href="formulas.html"><span>Formulas to memorise</span></a></nav>
-<main><article><h1>Timetable: tonight and exam morning</h1>
-<p><strong>Only ISM.</strong> Topic 4 is done ✓. Left: 5, 6, 7, then 1, 2, 3. Finish all of them on the train tonight. The morning is only for revision.</p>
-<p>Tap a topic or a question to open it. When the time ends, move on.</p>
-<h2 id="ism">Tonight, before you leave</h2>
-<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Learn first</th><th>Then solve</th></tr></thead><tbody>
-<tr><td><label><input type="checkbox" data-tt="i5"> <b>7:15 – 7:40</b></label></td><td><a href="../ism/topic5.html"><b>ISM 5. Random variables</b></a></td><td><a href="../ism/topic5.html#s4">3. The pdf question</a><br><a href="../ism/topic5.html#s6">5. Two variables in a table</a></td><td><a href="../ism/guide.html#q26">Q26</a> Machine hours (pdf)<br><a href="../ism/guide.html#q27">Q27</a> Joint table</td></tr>
-<tr><td><label><input type="checkbox" data-tt="i6"> <b>7:40 – 8:05</b></label></td><td><a href="../ism/topic6.html"><b>ISM 6. Binomial, Poisson, Normal</b></a></td><td><a href="../ism/topic6.html#s2">1. Which distribution is it?</a><br><a href="../ism/topic6.html#s5">4. Normal</a></td><td><a href="../ism/guide.html#q38">Q38</a> Defective chips<br><a href="../ism/guide.html#q39">Q39</a> Delivery time (Normal)</td></tr>
-<tr><td><label><input type="checkbox" data-tt="pack"> <b>8:05 – 8:30</b></label></td><td colspan="3"><b>Dinner and bag.</b> Hall ticket, ID card, pens, calculator, charger, paper. Open the guide, Topic 1, 2, 3, 5, 7 and formulas pages on your phone, in case the signal is weak later.</td></tr>
-<tr><td><b>8:30 – 9:25</b></td><td colspan="3">Travel. No study on the road.</td></tr>
+<main><article><h1>DNN timetable: tonight and exam morning</h1>
+<p><strong>Exam: 3 January, 1:00 to 3:00 PM.</strong> Seven short rounds. Each round goes through the topics in the order 5, 2, 3, 4, 6, 7, 1, and each one is quicker than the learning round.</p>
+<table><thead><tr><th>Round</th><th>What</th><th>Time</th></tr></thead><tbody><tr><td><b>Round 1</b></td><td>Learn the gaps, solve the main questions</td><td>7:25 – 10:55</td></tr><tr><td><b>Round 2</b></td><td>Steps and formulas from memory</td><td>10:55 – 11:25</td></tr><tr><td><b>Round 3</b></td><td>New questions, and Medium priority</td><td>6:30 – 8:00</td></tr><tr><td><b>Round 4</b></td><td>Last makeup paper without notes</td><td>8:25 – 9:40</td></tr><tr><td><b>Round 5</b></td><td>Mistakes, and 11 quick questions</td><td>9:55 – 10:35</td></tr><tr><td><b>Round 6</b></td><td>Steps and reasons aloud</td><td>10:45 – 11:10</td></tr><tr><td><b>Round 7</b></td><td>Formulas page, last look</td><td>11:40 – 12:00</td></tr></tbody></table>
+<h2>Rules</h2><ol><li>When the time ends, move on. The next round comes back to it.</li><li>Stuck for 3 minutes? Open the answer, read it once, close it, write it again.</li><li>Put a mark next to anything you missed. Rounds 4 and 5 use those marks.</li></ol>
+<h2>Start: finish Topic 1</h2>
+<p>The only topic not opened yet.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Learn</th><th>Solve</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="1"> <b>7:10 – 7:25</b></label><br>15 min</td><td><a href="topic1.html"><b>Topic 1</b></a><br>Introduction</td><td><a href="topic1.html#s3">2. Why deep learning, and why now</a><br><a href="topic1.html#s5">4. What kind of problem is it?</a></td><td>Say three reasons why deep learning works now</td></tr>
 </tbody></table>
-<h2>On the train</h2>
-<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Learn first</th><th>Then solve</th></tr></thead><tbody>
-<tr><td><label><input type="checkbox" data-tt="i1"> <b>9:30 – 9:45</b></label></td><td><a href="../ism/topic1.html"><b>ISM 1. Five-number summary, outliers</b></a></td><td><a href="../ism/topic1.html#s4">3. Five-number summary</a><br><a href="../ism/topic1.html#s5">4. IQR and outliers</a></td><td>Read <a href="../ism/guide.html#q1">Q1</a> Waiting times and its answer</td></tr>
-<tr><td><label><input type="checkbox" data-tt="i23"> <b>9:45 – 10:00</b></label></td><td><a href="../ism/topic2.html"><b>ISM 2. Probability</b></a><br><a href="../ism/topic3.html"><b>ISM 3. Conditional and total</b></a></td><td><a href="../ism/topic2.html#s3">Addition rule</a><br><a href="../ism/topic3.html#s2">Conditional probability</a><br><a href="../ism/topic3.html#s5">Total probability</a></td><td>Read <a href="../ism/guide.html#q8">Q8</a> Venn diagram and its answer<br>Read <a href="../ism/guide.html#q12">Q12</a> Probability that B wins and its answer</td></tr>
-<tr><td><label><input type="checkbox" data-tt="i7"> <b>10:00 – 10:15</b></label></td><td><a href="../ism/topic7.html"><b>ISM 7. Sampling and confidence interval</b></a></td><td><a href="../ism/topic7.html#s3">2. The Central Limit Theorem</a><br><a href="../ism/topic7.html#s5">4. Confidence interval</a></td><td>Read <a href="../ism/guide.html#q49">Q49</a> Mean height of 49 men and its answer</td></tr>
-<tr><td><label><input type="checkbox" data-tt="med"> <b>10:15 – 10:30</b></label></td><td><b>Medium priority questions</b></td><td><a href="../ism/topic5.html#s3">Topic 5: find k</a><br><a href="../ism/topic5.html#s5">Topic 5: the CDF</a></td><td>Read <a href="../ism/guide.html#q32">Q32</a> Find k and its answer<br>Read <a href="../ism/guide.html#q31">Q31</a> CDF: overheating index and its answer<br>Read <a href="../ism/guide.html#q41">Q41</a> Normal approximation and its answer</td></tr>
-<tr><td><label><input type="checkbox" data-tt="sleep"> <b>10:30 – 4:15</b></label></td><td colspan="3"><b>Sleep: 5 hours 45 minutes.</b> Set two alarms for 4:15. Stop studying at 10:30, even if something is left.</td></tr>
+<h2>Round 1: learn the gaps, solve on paper</h2>
+<p>Learn only what is listed. Then solve in your notebook. Order: 5, 2, 3, 4, 6, 7, 1.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Learn</th><th>Solve on paper</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="2"> <b>7:25 – 8:25</b></label><br>60 min</td><td><a href="topic5.html"><b>Topic 5</b></a><br>Deep networks, backprop</td><td><a href="topic5.html#s3">2. Backpropagation: the output layer</a> (the ŷ − y proof)<br><a href="topic5.html#s6">5. Activation functions</a><br><a href="topic5.html#s8">7. Overfitting, depth, width, and checking a design</a></td><td><a href="guide.html#q25">Q25</a> forward pass, proof, gradients<br><a href="guide.html#q34">Q34</a> vanishing and exploding<br><a href="guide.html#q35">Q35</a> sigmoid against ReLU</td></tr>
+<tr class="br"><td><b>8:25 – 8:50</b></td><td colspan="3">Dinner</td></tr>
+<tr><td><label><input type="checkbox" data-tt="3"> <b>8:50 – 9:10</b></label><br>20 min</td><td><a href="topic2.html"><b>Topic 2</b></a><br>Neuron, XOR</td><td><a href="topic2.html#s5">4. The learning rule: one update</a><br><a href="topic2.html#s8">7. Solving XOR with a hidden layer</a></td><td><a href="guide.html#q3">Q3</a> one update, XOR</td></tr>
+<tr><td><label><input type="checkbox" data-tt="4"> <b>9:10 – 9:30</b></label><br>20 min</td><td><a href="topic3.html"><b>Topic 3</b></a><br>Weight update</td><td><a href="topic3.html#s3">2. Many weights at once</a><br><a href="topic3.html#s4">3. Learning rate and when to stop</a></td><td><a href="guide.html#q13">Q13</a> SGD, mini-batch<br><a href="guide.html#q12">Q12</a> batch, SGD, mini-batch</td></tr>
+<tr><td><label><input type="checkbox" data-tt="5"> <b>9:30 – 9:45</b></label><br>15 min</td><td><a href="topic4.html"><b>Topic 4</b></a><br>Softmax, loss</td><td><a href="topic4.html#s4">3. Softmax: many scores to many probabilities</a><br><a href="topic4.html#s5">4. Cross-entropy loss and the gradient</a></td><td><a href="guide.html#q19">Q19</a> softmax, loss, gradient</td></tr>
+<tr class="br"><td><b>9:45 – 9:55</b></td><td colspan="3">Break, phone away</td></tr>
+<tr><td><label><input type="checkbox" data-tt="6"> <b>9:55 – 10:30</b></label><br>35 min</td><td><a href="topic6.html"><b>Topic 6</b></a><br>CNN</td><td><a href="topic6.html#s6">5. Receptive field and jump</a></td><td><a href="guide.html#q40">Q40</a> dense against CNN<br><a href="guide.html#q39">Q39</a> sizes, parameters, receptive field</td></tr>
+<tr><td><label><input type="checkbox" data-tt="7"> <b>10:30 – 10:50</b></label><br>20 min</td><td><a href="topic7.html"><b>Topic 7</b></a><br>VGG, ResNet</td><td><a href="topic7.html#s3">2. VGG: sizes and the first FC layer</a></td><td><a href="guide.html#q43">Q43</a> VGG sizes, first FC layer</td></tr>
+<tr><td><label><input type="checkbox" data-tt="8"> <b>10:50 – 10:55</b></label><br>5 min</td><td><a href="topic1.html"><b>Topic 1</b></a><br>Introduction</td><td>Nothing new</td><td>Read <a href="guide.html#q1">Q1</a> and its answer</td></tr>
 </tbody></table>
-<h2>Exam morning: 2 January</h2>
-<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Learn first</th><th>Then solve</th></tr></thead><tbody>
-<tr><td><b>4:15 – 5:30</b></td><td colspan="3">Wake up, get off the train, travel. No study.</td></tr>
-<tr><td><b>5:30 – 5:40</b></td><td colspan="3">Get ready quickly.</td></tr>
-<tr><td><b>5:40 – 7:40</b></td><td colspan="3"><b>Revise all 7 topics: 2 hours.</b> Formula first, then solve on paper with the answer closed.</td></tr>
-<tr><td><label><input type="checkbox" data-tt="r4"> <b>5:40 – 6:00</b></label></td><td><a href="../ism/topic4.html"><b>ISM 4. Bayes and Naïve Bayes</b></a></td><td>Multiply, add, divide. Smoothing: +1 on top, +k below.</td><td><a href="../ism/guide.html#q17">Q17</a> Products A and B<br><a href="../ism/guide.html#q19">Q19</a> Notifications</td></tr>
-<tr><td><label><input type="checkbox" data-tt="r5"> <b>6:00 – 6:25</b></label></td><td><a href="../ism/topic5.html"><b>ISM 5. Random variables</b></a></td><td>Total 1, E(X), E(X²), variance. Row and column totals.</td><td><a href="../ism/guide.html#q25">Q25</a> Battery life (pdf)<br><a href="../ism/guide.html#q29">Q29</a> Joint table</td></tr>
-<tr><td><label><input type="checkbox" data-tt="r6"> <b>6:25 – 6:50</b></label></td><td><a href="../ism/topic6.html"><b>ISM 6. Binomial, Poisson, Normal</b></a></td><td>Which distribution? Then its formula.</td><td><a href="../ism/guide.html#q39">Q39</a> Delivery time (Normal)<br><a href="../ism/guide.html#q40">Q40</a> Poisson</td></tr>
-<tr><td><label><input type="checkbox" data-tt="r1"> <b>6:50 – 7:05</b></label></td><td><a href="../ism/topic1.html"><b>ISM 1. Five-number summary</b></a></td><td>Median, quartiles, IQR, 1.5 × IQR.</td><td><a href="../ism/guide.html#q2">Q2</a> Five-number summary</td></tr>
-<tr><td><label><input type="checkbox" data-tt="r23"> <b>7:05 – 7:20</b></label></td><td><a href="../ism/topic2.html"><b>ISM 2. Probability</b></a><br><a href="../ism/topic3.html"><b>ISM 3. Conditional and total</b></a></td><td>Addition rule, P(A|B), total probability.</td><td>Say the steps of <a href="../ism/guide.html#q8">Q8</a> Venn diagram<br>Say the steps of <a href="../ism/guide.html#q12">Q12</a> Probability that B wins</td></tr>
-<tr><td><label><input type="checkbox" data-tt="r7"> <b>7:20 – 7:30</b></label></td><td><a href="../ism/topic7.html"><b>ISM 7. Sampling</b></a></td><td>Divide by √n. Confidence interval.</td><td>Say the steps of <a href="../ism/guide.html#q49">Q49</a> Mean height</td></tr>
-<tr><td><label><input type="checkbox" data-tt="rev"> <b>7:30 – 7:40</b></label></td><td colspan="3"><b>Last look:</b> the <a href="../ism/formulas.html">formulas page</a>.</td></tr>
-<tr><td><label><input type="checkbox" data-tt="leave"> <b>7:40 – 8:15</b></label></td><td colspan="3"><b>Go to the exam hall.</b> Report by 8:15. Take the hall ticket, ID card and calculator.</td></tr>
-<tr><td><b>9:00</b></td><td colspan="3"><b>ISM exam.</b> Read every question once. Start with the one you know best.</td></tr>
+<h2>Round 2: from memory, before sleep</h2>
+<p>Notes closed. Say the steps aloud and write only the formulas. No full solving.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Say or write from memory</th><th>Check with</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="9"> <b>10:55 – 11:03</b></label><br>8 min</td><td><a href="topic5.html"><b>Topic 5</b></a><br>Deep networks, backprop</td><td>Forward pass steps, δ = ŷ − y, R I B S C</td><td><a href="priority.html#s6">Steps: backpropagation</a><br><a href="priority.html#s4">Steps: vanishing gradients</a></td></tr>
+<tr><td><label><input type="checkbox" data-tt="10"> <b>11:03 – 11:07</b></label><br>4 min</td><td><a href="topic2.html"><b>Topic 2</b></a><br>Neuron, XOR</td><td>Why XOR fails, the 2-2-1 network</td><td><a href="priority.html#s2">Steps: XOR</a></td></tr>
+<tr><td><label><input type="checkbox" data-tt="11"> <b>11:07 – 11:10</b></label><br>3 min</td><td><a href="topic3.html"><b>Topic 3</b></a><br>Weight update</td><td>New weight = old − η × average gradient</td><td><a href="priority.html#s3">Steps: weight update</a></td></tr>
+<tr><td><label><input type="checkbox" data-tt="12"> <b>11:10 – 11:14</b></label><br>4 min</td><td><a href="topic4.html"><b>Topic 4</b></a><br>Softmax, loss</td><td>eᶻ, divide, −ln, P − y</td><td><a href="priority.html#s7">Steps: softmax</a></td></tr>
+<tr><td><label><input type="checkbox" data-tt="13"> <b>11:14 – 11:20</b></label><br>6 min</td><td><a href="topic6.html"><b>Topic 6</b></a><br>CNN</td><td>Size, parameters, receptive field, jump</td><td><a href="priority.html#s5">Formulas: CNN</a></td></tr>
+<tr><td><label><input type="checkbox" data-tt="14"> <b>11:20 – 11:23</b></label><br>3 min</td><td><a href="topic7.html"><b>Topic 7</b></a><br>VGG, ResNet</td><td>Why three 3 × 3 filters and not one 7 × 7</td><td><a href="priority.html#s5">Reasons: CNN</a></td></tr>
+<tr><td><label><input type="checkbox" data-tt="15"> <b>11:23 – 11:25</b></label><br>2 min</td><td><a href="topic1.html"><b>Topic 1</b></a><br>Introduction</td><td>What kind of problem is it?</td><td><a href="priority.html#s9">Topic 1</a></td></tr>
 </tbody></table>
-<h2>If you fall behind</h2>
-<ol><li>Shorten Topic 7 first, then Topics 2 and 3. Still read their formulas.</li><li>Never cut Topics 4, 5 and 6, or your sleep.</li><li>Stuck for 3 minutes? Open the answer, read it once, and go on.</li></ol>
-</article></main><script src="notes.js"></script><script>(function(){var K='dnn-timetable-0102',s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}document.querySelectorAll('[data-tt]').forEach(function(c){c.checked=!!s[c.dataset.tt];c.addEventListener('change',function(){s[c.dataset.tt]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})})})()</script></body></html>
+<p><strong>Sleep: 11:35 to 6:00.</strong> Do not start anything new.</p>
+<h2>Round 3: new questions (morning)</h2>
+<p>Different questions, same skills. Medium priority comes in here.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>New question</th><th>Also</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="16"> <b>6:30 – 7:10</b></label><br>40 min</td><td><a href="topic5.html"><b>Topic 5</b></a><br>Deep networks, backprop</td><td><a href="guide.html#q26">Q26</a> full backpropagation<br><a href="guide.html#q28">Q28</a> Keras code, count parameters</td><td><a href="guide.html#q33">Q33</a> overfitting: read the answer</td></tr>
+<tr><td><label><input type="checkbox" data-tt="17"> <b>7:10 – 7:20</b></label><br>10 min</td><td><a href="topic2.html"><b>Topic 2</b></a><br>Neuron, XOR</td><td><a href="guide.html#q4">Q4</a> XOR, 9 parameters</td><td>–</td></tr>
+<tr><td><label><input type="checkbox" data-tt="18"> <b>7:20 – 7:30</b></label><br>10 min</td><td><a href="topic3.html"><b>Topic 3</b></a><br>Weight update</td><td><a href="guide.html#q14">Q14</a> small and large learning rate</td><td>–</td></tr>
+<tr><td><label><input type="checkbox" data-tt="19"> <b>7:30 – 7:40</b></label><br>10 min</td><td><a href="topic4.html"><b>Topic 4</b></a><br>Softmax, loss</td><td><a href="guide.html#q20">Q20</a> 4 diseases</td><td>–</td></tr>
+<tr><td><label><input type="checkbox" data-tt="20"> <b>7:40 – 7:50</b></label><br>10 min</td><td><a href="topic6.html"><b>Topic 6</b></a><br>CNN</td><td><a href="guide.html#q39">Q39</a> again: only (b) and (c)</td><td>–</td></tr>
+<tr><td><label><input type="checkbox" data-tt="21"> <b>7:50 – 7:55</b></label><br>5 min</td><td><a href="topic7.html"><b>Topic 7</b></a><br>VGG, ResNet</td><td><a href="guide.html#q43">Q43</a> again: only (b)</td><td>–</td></tr>
+<tr><td><label><input type="checkbox" data-tt="22"> <b>7:55 – 8:00</b></label><br>5 min</td><td><a href="topic1.html"><b>Topic 1</b></a><br>Introduction</td><td>Read <a href="guide.html#q2">Q2</a> and its answer</td><td>–</td></tr>
+</tbody></table>
+<p><strong>8:00 – 8:25:</strong> breakfast.</p>
+<h2>Round 4: exam practice, notes closed</h2>
+<p>The last makeup paper again, plus softmax and VGG. Write full answers, with reasons.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Solve without help</th><th>Mark</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="23"> <b>8:25 – 8:55</b></label><br>30 min</td><td><a href="topic5.html"><b>Topic 5</b></a><br>Deep networks, backprop</td><td><a href="guide.html#q25">Q25</a> <br><a href="guide.html#q34">Q34</a> <br><a href="guide.html#q35">Q35</a> </td><td>Circle what you missed</td></tr>
+<tr><td><label><input type="checkbox" data-tt="24"> <b>8:55 – 9:07</b></label><br>12 min</td><td><a href="topic2.html"><b>Topic 2</b></a><br>Neuron, XOR</td><td><a href="guide.html#q3">Q3</a> </td><td>Circle what you missed</td></tr>
+<tr><td><label><input type="checkbox" data-tt="25"> <b>9:07 – 9:12</b></label><br>5 min</td><td><a href="topic3.html"><b>Topic 3</b></a><br>Weight update</td><td><a href="guide.html#q13">Q13</a> </td><td>Circle what you missed</td></tr>
+<tr><td><label><input type="checkbox" data-tt="26"> <b>9:12 – 9:20</b></label><br>8 min</td><td><a href="topic4.html"><b>Topic 4</b></a><br>Softmax, loss</td><td><a href="guide.html#q19">Q19</a> </td><td>Circle what you missed</td></tr>
+<tr><td><label><input type="checkbox" data-tt="27"> <b>9:20 – 9:35</b></label><br>15 min</td><td><a href="topic6.html"><b>Topic 6</b></a><br>CNN</td><td><a href="guide.html#q40">Q40</a> <br><a href="guide.html#q39">Q39</a> (c) only</td><td>Circle what you missed</td></tr>
+<tr><td><label><input type="checkbox" data-tt="28"> <b>9:35 – 9:40</b></label><br>5 min</td><td><a href="topic7.html"><b>Topic 7</b></a><br>VGG, ResNet</td><td><a href="guide.html#q43">Q43</a> </td><td>Circle what you missed</td></tr>
+</tbody></table>
+<p><strong>9:40 – 9:55:</strong> break.</p>
+<h2>Round 5: only your mistakes</h2>
+<p>Do not repeat what you got right.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Do</th><th>Then</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="29"> <b>9:55 – 10:35</b></label><br>40 min</td><td>All</td><td>Solve again every part you circled in Round 4</td><td><a href="priority.html#s11">The 11 revision questions</a></td></tr>
+</tbody></table>
+<p><strong>10:35 – 10:45:</strong> break.</p>
+<h2>Round 6: say it all once</h2>
+<p>Aloud, notes closed, in the order 5, 2, 3, 4, 6, 7, 1.</p>
+<table class="tt"><thead><tr><th>Time</th><th>Topic</th><th>Do</th><th>Then</th></tr></thead><tbody>
+<tr><td><label><input type="checkbox" data-tt="30"> <b>10:45 – 11:10</b></label><br>25 min</td><td>All</td><td>Steps and the "reason to write" for each 🔴 part of the <a href="priority.html">priority plan</a></td><td>Look only at what you forgot</td></tr>
+</tbody></table>
+<p><strong>11:10 – 11:15:</strong> stop and breathe.</p>
+<p><strong>11:15 – 11:40:</strong> light lunch.</p>
+<h2>Round 7: last look</h2>
+<p><label><input type="checkbox" data-tt="31"> <strong>11:40 – 12:00:</strong></label> only the <a href="formulas.html">formulas page</a>.</p>
+<p><strong>12:00 – 12:10:</strong> hall ticket, ID card, calculator, pens, water.</p>
+<p><strong>12:10: leave.</strong> 30 minutes of travel and 10 minutes of check-in, so you are ready by about 12:50.</p>
+<p><strong>1:00 – 3:00: DNN exam.</strong> Read every question once. Start with the one you know best.</p>
+<h2>If you fall behind</h2><p>Tonight: in Round 1, leave Topic 1 and Q12. Never cut sleep below 5 hours.</p><p>Morning: shorten Round 3. Never cut Round 4.</p></article></main><script src="notes.js"></script><script>(function(){var K='dnn-timetable-0103',s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}document.querySelectorAll('[data-tt]').forEach(function(c){c.checked=!!s[c.dataset.tt];c.addEventListener('change',function(){s[c.dataset.tt]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})})})()</script></body></html>
