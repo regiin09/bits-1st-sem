@@ -2,12 +2,15 @@
 
 What the past mid-semester papers ask, in what order to study it, and which official answers to be careful with.
 
-**What I read.** Seven EC-2 papers, every question: 26 September 2026 (makeup), 19 September 2026 (regular), June 2026 Set 1 and Set 2, March 2026, and the two 2023-24 papers (regular and makeup). I also went through the EC-3 papers for CNN questions, the 49-question practice bank, and all your slides.
+**New:** the 27 December 2026 regular paper is at the end: [Q45](#q45), [Q46](#q46), [Q47](#q47), [Q48](#q48), [Q49](#q49).
 
-**The seven EC-2 papers, and where the files are**
+**What I read.** Seven earlier EC-2 papers, every question: 26 September 2026 (makeup), 19 September 2026 (regular), June 2026 Set 1 and Set 2, March 2026, and the two 2023-24 papers (regular and makeup). I also went through the EC-3 papers for CNN questions, the 49-question practice bank, and all your slides.
+
+**The EC-2 papers, and where the files are**
 
 | Paper | Type | Folder | Questions here |
 |---|---|---|---|
+| 27 December 2026 | Regular (your batch) | not in the folder | Q45, Q46, Q47, Q48, Q49 |
 | 26 September 2026 | **Makeup** | `new/qp` | Q3, Q13, Q25, Q34, Q35, Q40 |
 | 19 September 2026 | Regular | `new/qp` | Q12, Q19, Q36, Q39, Q43 |
 | June 2026 Set 1 | Regular | `new/qp` | Q1, Q4, Q14, Q20, Q28, Q31, Q32 |
@@ -2107,3 +2110,245 @@ $$z=\begin{bmatrix}0.5(1)-0.3(2)+0.2\\0.1(1)+0.4(2)-0.5\end{bmatrix}=\begin{bmat
 - **Draw the network** for any "design" question: circles, labels, activation names. It is quick marks.
 - **For "explain" parts, use three pieces:** what it is, why it happens, one number or example.
 - **Do the short numerical questions first** (update rule, softmax, CNN sizes). They take 5 minutes each.
+
+## 7. Newest paper: 27 December 2026 (regular, your batch)
+
+Five questions of 6 marks, 2 hours. The marks counts in the sections above were made before this paper and do not include it.
+
+| Question | What it asked | Marks | Learn it in | Here |
+|---|---|---|---|---|
+| 1 | Linear regression: predictions, loss, gradients, one batch update, learning rates | 6 | [Topic 3](topic3.html) | Q45 |
+| 2 | Forward pass and backpropagation with ReLU, a dead neuron | 6 | [Topic 5](topic5.html) | Q46 |
+| 3 | Vanishing gradients, count parameters, when to stop training, depth | 6 | [Topic 5](topic5.html) | Q47 |
+| 4 | CNN sizes, parameters, receptive field, flatten against global average pooling | 6 | [Topic 6](topic6.html) | Q48 |
+| 5 | Convolution by hand, ReLU, max-pooling, shifting the image | 6 | [Topic 6](topic6.html) | Q49 |
+
+**Compared with the last makeup (26 September):** backpropagation, vanishing gradients, the weight update and CNN parameters are in both. This paper had no XOR, softmax or VGG. The makeup had XOR. Prepare both kinds.
+
+**Q45. (27 December 2026, Q1, 6 marks)** A logistics start-up predicts delivery time $y$ (in hours) from distance $x$ (in units of 10 km) with a single linear neuron (identity activation) $\hat y=w_0+w_1x$. The training data are $(x,y)=(1,3),\ (2,5),\ (3,6)$. The loss is $L=\frac1{2N}\sum_{i=1}^N(\hat y_i-y_i)^2$, with gradients $\frac{\partial L}{\partial w_0}=\frac1N\sum(\hat y_i-y_i)$ and $\frac{\partial L}{\partial w_1}=\frac1N\sum(\hat y_i-y_i)\,x_i$. Initially $w_0=0,\ w_1=1$.
+
+(a) Compute the three predictions, the loss $L$ and both gradients. [2]
+
+(b) Perform one batch gradient-descent update with $\eta=0.1$ and compute the new loss. [1.5]
+
+(c) The team repeats training with three learning rates and records the loss:
+
+| $\eta$ | Initial | After 1 update | After 5 updates | After 20 updates |
+|---|---|---|---|---|
+| 0.01 | 3.667 | 3.285 | 2.129 | 0.489 |
+| 0.1 | 3.667 | 0.831 | 0.122 | 0.093 |
+| 0.4 | 3.667 | 5.370 | 25.61 | 9604.7 |
+
+Describe the behaviour for each learning rate, explain the cause, and recommend one value. [1.5]
+
+(d) Why is the identity activation used at the output of this model? What would go wrong if a Sigmoid output were used to predict delivery times? [1]
+
+<details class="ans"><summary>Show answer</summary><div>
+
+**(a)** Use $\hat y=0+1\times x$.
+
+| $x$ | $y$ | $\hat y$ | $\hat y-y$ | squared | $(\hat y-y)x$ |
+|---|---|---|---|---|---|
+| 1 | 3 | 1 | −2 | 4 | −2 |
+| 2 | 5 | 2 | −3 | 9 | −6 |
+| 3 | 6 | 3 | −3 | 9 | −9 |
+| | | **Sum** | **−8** | **22** | **−17** |
+
+$L=\dfrac{22}{2\times3}=\mathbf{3.667}$. $\dfrac{\partial L}{\partial w_0}=\dfrac{-8}3=\mathbf{-2.667}$. $\dfrac{\partial L}{\partial w_1}=\dfrac{-17}3=\mathbf{-5.667}$.
+
+**Trap:** the loss divides by $2N=6$. The gradients divide by $N=3$.
+
+**(b)** $w_0=0-0.1(-2.667)=\mathbf{0.267}$. $w_1=1-0.1(-5.667)=\mathbf{1.567}$.
+
+New predictions: 1.833, 3.400, 4.967. Errors: −1.167, −1.600, −1.033. Squares add to 4.989.
+
+$L=\dfrac{4.989}6=\mathbf{0.831}$. It went down from 3.667, so the step was good.
+
+**(c)**
+
+| $\eta$ | Behaviour | Cause |
+|---|---|---|
+| 0.01 | goes down, but slowly | steps are too small |
+| 0.1 | goes down quickly, then settles near 0.09 | good step size |
+| 0.4 | goes **up**: diverges | steps are too big, so each one jumps over the minimum and lands further away |
+
+**Recommend 0.1.**
+
+**(d)** Delivery time is any real number, so this is regression. Identity lets the output be any number. Sigmoid only gives values between 0 and 1, so it could never predict 3, 5 or 6 hours.
+
+</div></details>
+
+**Q46. (27 December 2026, Q2, 6 marks)** A bank screens loan applications with a feed-forward network that has two hidden layers. The input $x=[1,\ 2]$ passes through Hidden Layer 1 (2 ReLU neurons), Hidden Layer 2 (2 ReLU neurons) and one Sigmoid output neuron. Use the row-vector convention $(z=aW+b)$. Hidden-layer biases are zero.
+
+$$W_1=\begin{bmatrix}0.5&-0.2\\0.1&0.4\end{bmatrix},\quad W_2=\begin{bmatrix}0.3&-0.6\\0.8&0.2\end{bmatrix},\quad W_3=\begin{bmatrix}0.9\\0.5\end{bmatrix},\quad b_3=-0.2.$$
+
+The true label is $y=1$ (approve) and the loss is binary cross-entropy, $L=-[y\ln\hat y+(1-y)\ln(1-\hat y)]$.
+
+(a) Compute the pre-activations and activations of both hidden layers. [2]
+
+(b) Compute the output $\hat y$ and the loss $L$. [1]
+
+(c) Using $\delta_3=\partial L/\partial z_3=\hat y-y$, compute $\delta_3$, the gradient $\partial L/\partial W_3$, and the error $\delta_2=(\delta_3W_3^{\top})\odot\text{ReLU}'(z_2)$ for Hidden Layer 2. [2]
+
+(d) One neuron in Hidden Layer 2 receives a zero gradient. Identify it, explain why, and state what happens if this continues for all training examples. Suggest one remedy. [1]
+
+<details class="ans"><summary>Show answer</summary><div>
+
+**No transpose here.** With $z=aW$, each neuron uses one **column** of $W$.
+
+**(a) Hidden layer 1.**
+
+$$z_1=[1(0.5)+2(0.1),\ \ 1(-0.2)+2(0.4)]=[0.7,\ 0.6]$$
+
+Both are positive, so ReLU keeps them: $a_1=\mathbf{[0.7,\ 0.6]}$.
+
+**Hidden layer 2.**
+
+$$z_2=[0.7(0.3)+0.6(0.8),\ \ 0.7(-0.6)+0.6(0.2)]=[0.69,\ -0.30]$$
+
+ReLU turns the negative one into 0: $a_2=\mathbf{[0.69,\ 0]}$.
+
+**(b)** $z_3=0.69(0.9)+0(0.5)-0.2=0.421$. $\hat y=\dfrac1{1+e^{-0.421}}=\mathbf{0.604}$. $L=-\ln(0.6037)=\mathbf{0.505}$.
+
+**Trap:** do not forget $b_3=-0.2$.
+
+**(c)** $\delta_3=0.6037-1=\mathbf{-0.396}$.
+
+$$\frac{\partial L}{\partial W_3}=a_2^{\top}\delta_3=\begin{bmatrix}0.69\times(-0.396)\\0\times(-0.396)\end{bmatrix}=\begin{bmatrix}\mathbf{-0.273}\\\mathbf0\end{bmatrix}$$
+
+$\text{ReLU}'(z_2)=[1,\ 0]$, because the slope is 1 for a positive $z$ and 0 for a negative $z$.
+
+$$\delta_2=[-0.396(0.9)\times1,\ \ -0.396(0.5)\times0]=\mathbf{[-0.357,\ 0]}$$
+
+**(d)** The **second neuron**. Its $z=-0.30$ is negative, so its output and its slope are both 0. If this happens for every example, its weights never change: a **dead ReLU**. Remedy: **Leaky ReLU**, which has a small slope for negative inputs. He initialisation or a smaller learning rate also helps.
+
+</div></details>
+
+**Q47. (27 December 2026, Q3, 6 marks)** A research team builds a 6-hidden-layer network for machine-fault diagnosis.
+
+(a) With Sigmoid activations, the derivative at each layer is at most 0.25. Assuming weights close to 1, estimate the largest factor by which the gradient can be scaled when it travels back through all 6 layers. What would this factor be with ReLU units that are active? What does this tell you about the earlier layers? [1.5]
+
+(b) The team has 20 sensor inputs and one output neuron, and compares two fully connected designs: (i) a deep network with three hidden layers of 64 neurons each, and (ii) a shallow network with one hidden layer of 256 neurons. Compute the total number of trainable parameters (including biases) of each design. Which design would you expect to learn complex fault patterns better, and why? [1.5]
+
+(c) The training and validation losses are recorded every five epochs:
+
+| Epoch | 5 | 10 | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|---|---|
+| Training loss | 0.92 | 0.61 | 0.43 | 0.30 | 0.21 | 0.14 |
+| Validation loss | 0.95 | 0.68 | 0.55 | 0.53 | 0.58 | 0.66 |
+
+At which epoch should training be stopped? Name the problem seen after that epoch, explain how you identified it, and suggest two remedies. [2]
+
+(d) A colleague claims: "Adding more hidden layers always improves accuracy." Do you agree? Justify in two or three sentences. [1]
+
+<details class="ans"><summary>Show answer</summary><div>
+
+**(a)** Sigmoid: $0.25^6=\mathbf{0.000244}$. Active ReLU: $1^6=\mathbf1$. So with sigmoid the earlier layers get almost no gradient and learn very slowly (vanishing gradients). With ReLU the gradient reaches them.
+
+**(b)** Each layer: (inputs + 1) × neurons.
+
+| Deep | | Shallow | |
+|---|---|---|---|
+| $(20+1)\times64$ | 1,344 | $(20+1)\times256$ | 5,376 |
+| $(64+1)\times64$ | 4,160 | $(256+1)\times1$ | 257 |
+| $(64+1)\times64$ | 4,160 | | |
+| $(64+1)\times1$ | 65 | | |
+| **Total** | **9,729** | **Total** | **5,633** |
+
+The **deep** one. Each layer builds on the one before: simple patterns first, then complex ones. It needs enough data and care against overfitting.
+
+**(c)** Stop at **epoch 20**, where the validation loss is lowest (0.53). After that there is **overfitting**: training loss keeps falling (0.30 to 0.14) while validation loss rises (0.53 to 0.66). Remedies, any two: early stopping, dropout, weight decay (L2), more data or data augmentation, a smaller network.
+
+**(d)** No. More layers can cause vanishing gradients, overfitting and slower training, so accuracy can even get worse. Extra depth helps only with enough data and with methods such as ReLU, batch normalisation and residual connections.
+
+</div></details>
+
+**Q48. (27 December 2026, Q4, 6 marks)** A CNN for traffic-sign recognition receives an RGB image of size $96\times96\times3$.
+
+| Layer | Kernel | Stride | Padding | Filters |
+|---|---|---|---|---|
+| Conv1 | 5 × 5 | 1 | 2 | 32 |
+| MaxPool | 2 × 2 | 2 | 0 | – |
+| Conv2 | 3 × 3 | 2 | 1 | 64 |
+| Conv3 | 3 × 3 | 1 | 0 | 128 |
+
+(a) Determine the output dimensions after Conv1, MaxPool, Conv2 and Conv3. [1.5]
+
+(b) Calculate the trainable parameters (including biases) of Conv1, Conv2 and Conv3. [1.5]
+
+(c) Calculate the receptive field of one Conv3 neuron with respect to the input image, showing the receptive field and jump after every layer. [2]
+
+(d) The Conv3 output is either (i) flattened and connected to 256 neurons, or (ii) reduced by global average pooling to a 128-vector and then connected to 256 neurons. Compute the parameters of the 256-neuron layer in each case. Which would you choose for a dataset of only 5,000 images, and why? [1]
+
+<details class="ans"><summary>Show answer</summary><div>
+
+**(a)** Size $=\left\lfloor\dfrac{n+2p-k}s\right\rfloor+1$.
+
+| Layer | Working | Output |
+|---|---|---|
+| Conv1 | $(96+4-5)/1+1=96$ | **96 × 96 × 32** |
+| MaxPool | $(96-2)/2+1=48$ | **48 × 48 × 32** |
+| Conv2 | $(48+2-3)/2=23.5\to23$, then $+1=24$ | **24 × 24 × 64** |
+| Conv3 | $(24-3)/1+1=22$ | **22 × 22 × 128** |
+
+**(b)** (kernel × kernel × channels in + 1) × filters.
+
+| Layer | Working | Parameters |
+|---|---|---|
+| Conv1 | $(5\times5\times3+1)\times32$ | **2,432** |
+| Conv2 | $(3\times3\times32+1)\times64$ | **18,496** |
+| Conv3 | $(3\times3\times64+1)\times128$ | **73,856** |
+
+**(c)** Start with receptive field 1 and jump 1. New field = old field + $(k-1)\times$ **old** jump. New jump = old jump × stride.
+
+| Layer | Receptive field | Jump |
+|---|---|---|
+| Conv1 | $1+4\times1=5$ | 1 |
+| MaxPool | $5+1\times1=6$ | 2 |
+| Conv2 | $6+2\times2=10$ | 4 |
+| Conv3 | $10+2\times4=\mathbf{18}$ | 4 |
+
+One Conv3 neuron sees **18 × 18** pixels.
+
+**(d)** Flatten: $22\times22\times128=61{,}952$ inputs, so $(61{,}952+1)\times256=\mathbf{15{,}859{,}968}$. Global average pooling: $(128+1)\times256=\mathbf{33{,}024}$.
+
+Choose **global average pooling**. With only 5,000 images, about 16 million parameters would overfit.
+
+</div></details>
+
+**Q49. (27 December 2026, Q5, 6 marks)** A $5\times5$ grayscale patch $X$ is convolved with the $3\times3$ kernel $K$ (stride 1, no padding, no bias, no kernel flipping).
+
+$$X=\begin{bmatrix}1&1&4&4&4\\1&2&5&4&4\\1&1&4&5&4\\2&1&4&4&4\\1&1&4&4&5\end{bmatrix},\qquad K=\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}.$$
+
+(a) Compute the $3\times3$ feature map. What kind of feature does $K$ detect, and where in the patch is it strongest? [2]
+
+(b) Apply ReLU and then $2\times2$ max-pooling with stride 1. [1]
+
+(c) The patch is shifted one pixel to the right (a new first column of 1s is added and the last column is dropped). Compute the new feature map and the pooled output. Using your results, explain the difference between translation equivariance (convolution) and approximate translation invariance (pooling). [2]
+
+(d) Explain why the first convolution layers of a deep CNN learn simple features such as edges, while deeper layers learn object parts. [1]
+
+<details class="ans"><summary>Show answer</summary><div>
+
+**Short way for this kernel:** each answer = (sum of the **right** column) − (sum of the **left** column) of the 3 × 3 window.
+
+**(a)** First row: $(4+5+4)-(1+1+1)=10$. $(4+4+5)-(1+2+1)=9$. $(4+4+4)-(4+5+4)=-1$. The other rows work the same way.
+
+$$F=\begin{bmatrix}10&9&-1\\9&9&-1\\8&10&1\end{bmatrix}$$
+
+$K$ detects a **vertical edge**, from dark on the left to bright on the right. It is strongest in the first two columns of $F$ (up to 10). That is where the patch jumps from about 1 to about 4, between its 2nd and 3rd columns.
+
+**(b)** ReLU turns −1 into 0. Then take the largest value in each 2 × 2 window:
+
+$$\text{ReLU}(F)=\begin{bmatrix}10&9&0\\9&9&0\\8&10&1\end{bmatrix}\ \to\ \begin{bmatrix}\mathbf{10}&\mathbf9\\\mathbf{10}&\mathbf{10}\end{bmatrix}$$
+
+**(c)** The shifted patch and its feature map:
+
+$$X'=\begin{bmatrix}1&1&1&4&4\\1&1&2&5&4\\1&1&1&4&5\\1&2&1&4&4\\1&1&1&4&4\end{bmatrix},\qquad F'=\begin{bmatrix}1&10&9\\1&9&9\\0&8&10\end{bmatrix}\ \to\ \begin{bmatrix}\mathbf{10}&\mathbf{10}\\\mathbf9&\mathbf{10}\end{bmatrix}$$
+
+- **Equivariance (convolution):** the image moved right by one, and the feature map moved right by one too. The old columns 1 and 2 are now columns 2 and 3.
+- **Approximate invariance (pooling):** the pooled output is almost the same. The values are still 9 and 10, although the edge moved.
+
+**(d)** A neuron in the first layers sees only a small part of the image, so it can only find simple things such as edges. Deeper neurons have a larger receptive field and combine the earlier features: edges make corners and textures, and those make object parts.
+
+</div></details>

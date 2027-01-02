@@ -2,6 +2,8 @@
 
 Made from the seven past mid-semester papers, most of all the five papers of 2026. Every question number opens the real exam question with its full answer.
 
+**New:** the 27 December 2026 regular paper (your batch) is in the guide as [Q45](guide.html#q45) to [Q49](guide.html#q49). It is not in the counts below. It gave 12 of 30 marks to CNN and 6 to backpropagation.
+
 **How to use it:** finish all of 🔴 High. Then 🟡 Medium. Then revise both. Open 🟢 Lower only if time is left. Before every calculation, look at the [small traps](#s12).
 
 ## 1. The analysis
