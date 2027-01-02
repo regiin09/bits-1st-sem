@@ -1,39 +1,40 @@
 # DNN Priority Plan: what to study first
 
-Made from the seven past mid-semester papers, most of all the five papers of 2026. Every question number opens the real exam question with its full answer.
-
-**New:** the 27 December 2026 regular paper (your batch) is in the guide as [Q45](guide.html#q45) to [Q49](guide.html#q49). It is not in the counts below. It gave 12 of 30 marks to CNN and 6 to backpropagation.
+Made from the past mid-semester papers, most of all the six papers of 2026. It includes the newest one: **27 December 2026, the regular paper of your batch**. Every question number opens the real exam question with its full answer.
 
 **How to use it:** finish all of 🔴 High. Then 🟡 Medium. Then revise both. Open 🟢 Lower only if time is left. Before every calculation, look at the [small traps](#s12).
 
 ## 1. The analysis
 
-I put every mark of the five 2026 papers (150 marks) under one skill. A mixed question goes under its main skill, so a count may differ by a mark or two.
+I put every mark of the six 2026 papers (180 marks) under one skill. A mixed question goes under its main skill, so a count may differ by a mark or two.
 
-| Priority | Skill | 26 Sep makeup | 19 Sep | June Set 1 | June Set 2 | March | Total |
-|---|---|---|---|---|---|---|---|
-| 🔴 1 | [One neuron, XOR, gates](#s2) | **6** | 2 | 5 | 5 | 5 | **23** |
-| 🔴 2 | [Weight update from gradients](#s3) | **2** | 6 | 5 | 0 | 0 | **13** |
-| 🔴 3 | [Vanishing gradients, sigmoid, ReLU](#s4) | **10** | 4 | 0 | 0 | 0 | **14** |
-| 🔴 4 | [CNN: parameters, size, receptive field, VGG](#s5) | **6** | 12 | 0 | 0 | 0 | **18** |
-| 🔴 5 | [Forward pass and backpropagation](#s6) | **6** | 0 | 0 | 5 | 8 | **19** |
-| 🔴 6 | [Softmax and cross-entropy](#s7) | 0 | 6 | 5 | 5 | 0 | **16** |
-| 🟡 7 | [Count a dense network, Keras, check a design](#s8) | 0 | 0 | 12 | 10 | 5 | **27** |
-| 🟡 8 | [Explain: ML or deep learning, class imbalance](#s9) | 0 | 0 | 3 | 5 | 0 | **8** |
-| 🟢 9 | [Precision and recall; linear regression by hand](#s10) | 0 | 0 | 0 | 0 | 12 | **12** |
-| | **Total** | 30 | 30 | 30 | 30 | 30 | **150** |
+| Priority | Skill | 27 Dec regular | 26 Sep makeup | 19 Sep | June Set 1 | June Set 2 | March | Total |
+|---|---|---|---|---|---|---|---|---|
+| 🔴 1 | [One neuron, XOR, gates](#s2) | 0 | **6** | 2 | 5 | 5 | 5 | **23** |
+| 🔴 2 | [Weight update, linear regression](#s3) | **6** | **2** | 6 | 5 | 0 | 6 | **25** |
+| 🔴 3 | [Vanishing gradients, sigmoid, ReLU](#s4) | **1.5** | **10** | 4 | 0 | 0 | 0 | **15.5** |
+| 🔴 4 | [CNN: sizes, parameters, receptive field, convolution by hand, VGG](#s5) | **12** | **6** | 12 | 0 | 0 | 0 | **30** |
+| 🔴 5 | [Forward pass and backpropagation](#s6) | **6** | **6** | 0 | 0 | 5 | 8 | **25** |
+| 🔴 6 | [Softmax and cross-entropy](#s7) | 0 | 0 | 6 | 5 | 5 | 0 | **16** |
+| 🔴 7 | [Count a dense network, overfitting, check a design](#s8) | **4.5** | 0 | 0 | 12 | 10 | 5 | **31.5** |
+| 🟡 8 | [Explain: ML or deep learning, class imbalance](#s9) | 0 | 0 | 0 | 3 | 5 | 0 | **8** |
+| 🟢 9 | [Precision and recall](#s10) | 0 | 0 | 0 | 0 | 0 | 6 | **6** |
+| | **Total** | 30 | 30 | 30 | 30 | 30 | 30 | **180** |
 
 **How the priority is set**
 
-- 🔴 **High:** asked in September 2026, which is the newest format.
-- 🟡 **Medium:** not in September, but in two or more other 2026 papers.
+- 🔴 **High:** asked in September or December 2026, the newest format.
+- 🟡 **Medium:** not in those, but in two or more other 2026 papers.
 - 🟢 **Lower:** in only one 2026 paper, or only in 2023-24.
 
 **What this says**
 
-- The six 🔴 skills gave **all 30 marks** in both September papers, and 103 of 150 marks in all five.
-- 🔴 and 🟡 together gave **138 of 150 marks** (92%).
-- Skills 1 to 4 were in **both** September papers, regular and makeup. Start there.
+- The seven 🔴 skills gave **all 30 marks** in each of the three newest papers, and **166 of 180 marks** (92%) in all six.
+- **In all three newest papers:** weight update, vanishing gradients, CNN. Never skip these.
+- **In two of the three:** forward pass and backpropagation (6 marks each time), and XOR.
+- **What moved up:** counting a dense network and overfitting went from 🟡 to 🔴. Convolution by hand and linear regression from data were asked for the first time in the new format.
+
+**If you have time for only six questions:** [Q25](guide.html#q25), [Q48](guide.html#q48), [Q40](guide.html#q40), [Q45](guide.html#q45), [Q34](guide.html#q34), [Q3](guide.html#q3).
 
 This shows what came before. It does not promise what will come.
 
@@ -41,14 +42,14 @@ This shows what came before. It does not promise what will come.
 
 | Part | Time |
 |---|---|
-| 🔴 1 to 6 | 30 + 15 + 20 + 40 + 40 + 20 = **2 h 45 min** |
-| 🟡 7 and 8 | 45 + 15 = **1 hour** |
+| 🔴 1 to 7 | 30 + 25 + 20 + 50 + 40 + 20 + 45 = **3 h 50 min** |
+| 🟡 8 | **15 min** |
 | Revision of both | **45 min** |
 | 🟢 if time is left | **30 min** |
 
 ## 2. 🔴 One neuron, XOR, gates (30 min)
 
-**In every 2026 paper.** Learn: [the learning rule](topic2.html#s5), [why XOR fails](topic2.html#s7), [solving XOR](topic2.html#s8).
+**In every 2026 paper except 27 December.** Learn: [the learning rule](topic2.html#s5), [why XOR fails](topic2.html#s7), [solving XOR](topic2.html#s8).
 
 **Steps to write**
 
@@ -67,14 +68,16 @@ This shows what came before. It does not promise what will come.
 | **Then** | [Q4](guide.html#q4): XOR network and its 9 parameters |
 | Read | [Q5](guide.html#q5): circles, why one line fails. [Q6](guide.html#q6): AND/OR network |
 
-## 3. 🔴 Weight update from gradients (15 min)
+## 3. 🔴 Weight update, linear regression (25 min)
 
-**The fastest marks in the paper.** Learn: [learning rate and when to stop](topic3.html#s4).
+**In all three newest papers, and the fastest marks.** Learn: [learning rate and when to stop](topic3.html#s4), [gradient from data](topic3.html#s5).
 
 **Steps to write**
 
 1. Average the gradients you are told to use: 1 for SGD, some for mini-batch, all for batch.
 2. $w_{new}=w-\eta\,\bar g$.
+
+**If the question gives data and not gradients** (27 December): make a table with $\hat y$, error $\hat y-y$, squared error, and error $\times x$. Loss $=$ sum of squares $\div2N$. Gradient for $w_0$ $=$ sum of errors $\div N$. Gradient for $w_1$ $=$ sum of (error $\times x$) $\div N$. Then update.
 
 **The reason to write:** *"Mini-batch is less noisy than SGD, makes more updates than batch, and uses the GPU well."*
 
@@ -83,12 +86,13 @@ This shows what came before. It does not promise what will come.
 | Do | Question |
 |---|---|
 | **First** | [Q13](guide.html#q13): SGD and mini-batch (makeup) |
-| **Then** | [Q12](guide.html#q12): batch, SGD, mini-batch (6 marks) |
+| **Then** | [Q45](guide.html#q45): linear regression, one batch update, learning rates (27 December, 6 marks) |
+| If time | [Q12](guide.html#q12): batch, SGD, mini-batch (6 marks) |
 | Read | [Q14](guide.html#q14): small and large learning rate, when to stop |
 
 ## 4. 🔴 Vanishing gradients, sigmoid, ReLU (20 min)
 
-**10 of 30 marks in the last makeup.** Learn: [activation functions](topic5.html#s6), [vanishing and exploding](topic5.html#s7).
+**In all three newest papers, 10 of 30 marks in the last makeup.** Learn: [activation functions](topic5.html#s6), [vanishing and exploding](topic5.html#s7).
 
 **Steps to write**
 
@@ -114,9 +118,9 @@ This shows what came before. It does not promise what will come.
 | **Then** | [Q35](guide.html#q35): $\sigma(2)$, $\sigma'(2)$, sigmoid against ReLU (makeup, 4 marks) |
 | Read | [Q36](guide.html#q36): why deep networks, theory (6 marks) |
 
-## 5. 🔴 CNN: parameters, size, receptive field, VGG (40 min)
+## 5. 🔴 CNN: parameters, size, receptive field, by hand, VGG (50 min)
 
-**12 marks on 19 September, 6 in the makeup.** Learn: [output size](topic6.html#s3), [parameters](topic6.html#s4), [why a CNN](topic6.html#s5), [receptive field](topic6.html#s6), [VGG](topic7.html#s3).
+**12 marks on 27 December, 12 on 19 September, 6 in the makeup.** Learn: [convolution by hand](topic6.html#s2),  [output size](topic6.html#s3), [parameters](topic6.html#s4), [why a CNN](topic6.html#s5), [receptive field](topic6.html#s6), [VGG](topic7.html#s3).
 
 | To find | Formula |
 |---|---|
@@ -125,6 +129,8 @@ This shows what came before. It does not promise what will come.
 | First FC layer | $(\text{height}\times\text{width}\times\text{channels}+1)\times\text{neurons}$ |
 | Receptive field | new RF $=$ old RF $+(K-1)\times$ old jump |
 | Jump | new jump $=$ old jump $\times S$ |
+| One cell of a feature map | multiply the window and the kernel cell by cell, then add |
+| Global average pooling | one number for each channel, so $H\times W\times C$ becomes $C$ |
 
 **The reasons to write**
 
@@ -136,12 +142,14 @@ This shows what came before. It does not promise what will come.
 | Do | Question |
 |---|---|
 | **First** | [Q40](guide.html#q40): dense design against CNN design (makeup, 6 marks) |
-| **Then** | [Q39](guide.html#q39): sizes, parameters, receptive field (6 marks) |
-| **Then** | [Q43](guide.html#q43): VGG sizes and first FC layer (6 marks) |
+| **Then** | [Q48](guide.html#q48): sizes, parameters, receptive field, global average pooling (27 December, 6 marks) |
+| **Then** | [Q49](guide.html#q49): convolution by hand, pooling, shifted image (27 December, 6 marks) |
+| If time | [Q39](guide.html#q39): the same skills as Q48 (6 marks) |
+| Read | [Q43](guide.html#q43): VGG sizes and first FC layer (6 marks) |
 
 ## 6. 🔴 Forward pass and backpropagation (40 min)
 
-**Question 1 of the last makeup, and 8 marks in March.** Learn: [forward pass](topic5.html#s2), [output layer](topic5.html#s3), [hidden layer](topic5.html#s4).
+**6 marks in the last makeup, 6 on 27 December, 8 in March.** Learn: [forward pass](topic5.html#s2), [output layer](topic5.html#s3), [hidden layer](topic5.html#s4).
 
 **Steps to write**
 
@@ -161,12 +169,13 @@ $$\delta=\frac{\partial L}{\partial\hat y}\cdot\frac{\partial\hat y}{\partial z}
 | Do | Question |
 |---|---|
 | **First** | [Q25](guide.html#q25): forward, proof, gradients (makeup, 6 marks) |
-| **Then** | [Q26](guide.html#q26): full pass with the hidden layer (8 marks) |
+| **Then** | [Q46](guide.html#q46): two hidden layers, ReLU, dead neuron (27 December, 6 marks) |
+| If time | [Q26](guide.html#q26): full pass with the hidden layer (8 marks) |
 | If time | [Q27](guide.html#q27): forward pass and MSE. [Q24](guide.html#q24): the proof in full |
 
 ## 7. 🔴 Softmax and cross-entropy (20 min)
 
-**In three of the five 2026 papers.** Learn: [softmax](topic4.html#s4), [cross-entropy and the gradient](topic4.html#s5).
+**In three of the six 2026 papers, one of the three newest.** Learn: [softmax](topic4.html#s4), [cross-entropy and the gradient](topic4.html#s5).
 
 **Steps to write**
 
@@ -185,9 +194,9 @@ $$\delta=\frac{\partial L}{\partial\hat y}\cdot\frac{\partial\hat y}{\partial z}
 | **Then** | [Q20](guide.html#q20): 4 diseases, and count the weights |
 | If time | [Q21](guide.html#q21): 5 classes |
 
-## 8. 🟡 Count a dense network, Keras, check a design (45 min)
+## 8. 🔴 Count a dense network, overfitting, check a design (45 min)
 
-**27 marks in June and March, none in September.** Learn: [count, draw, read Keras](topic5.html#s5), [check a design](topic5.html#s8), [which activation and loss](topic4.html#s6).
+**4.5 marks on 27 December, 27 in June and March.** Learn: [count, draw, read Keras](topic5.html#s5), [check a design](topic5.html#s8), [which activation and loss](topic4.html#s6).
 
 **Steps to write**
 
@@ -205,8 +214,9 @@ $$\delta=\frac{\partial L}{\partial\hat y}\cdot\frac{\partial\hat y}{\partial z}
 
 | Do | Question |
 |---|---|
-| **First** | [Q28](guide.html#q28): read Keras code, 4,097 parameters |
-| **Then** | [Q33](guide.html#q33): overfitting, compare two models |
+| **First** | [Q47](guide.html#q47): count two designs, when to stop training (27 December, 6 marks) |
+| **Then** | [Q28](guide.html#q28): read Keras code, 4,097 parameters |
+| If time | [Q33](guide.html#q33): overfitting, compare two models |
 | Read | [Q29](guide.html#q29): MNIST code. [Q32](guide.html#q32): find the flaws. [Q30](guide.html#q30) and [Q31](guide.html#q31) |
 
 ## 9. 🟡 Explain: ML or deep learning, class imbalance (15 min)
@@ -220,7 +230,7 @@ Read [Q1](guide.html#q1) and [Q2](guide.html#q2) with their answers. Close them 
 | Topic | Question |
 |---|---|
 | Threshold, precision, recall | [Q22](guide.html#q22) |
-| Linear regression by hand, normal equation | [Q15](guide.html#q15) |
+| Normal equation | [Q15](guide.html#q15) |
 | Perceptron rule for a full epoch (2023-24 makeup) | [Q7](guide.html#q7) |
 | $1\times1$ convolution, ResNet bottleneck | [Q44](guide.html#q44) |
 | Network from a shape or a table (2023-24) | [Q8](guide.html#q8), [Q9](guide.html#q9), [Q10](guide.html#q10), [Q11](guide.html#q11) |

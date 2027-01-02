@@ -14,16 +14,16 @@
 <a href="guide.html"><span>Question paper guide</span></a>
 <a href="formulas.html"><span>Formulas to memorise</span></a></nav>
 <main><article><h1>DNN Priority Plan: what to study first</h1>
-<p>Made from the seven past mid-semester papers, most of all the five papers of 2026. Every question number opens the real exam question with its full answer.</p>
-<p><strong>New:</strong> the 27 December 2026 regular paper (your batch) is in the guide as <a href="guide.html#q45">Q45</a> to <a href="guide.html#q49">Q49</a>. It is not in the counts below. It gave 12 of 30 marks to CNN and 6 to backpropagation.</p>
+<p>Made from the past mid-semester papers, most of all the six papers of 2026. It includes the newest one: <strong>27 December 2026, the regular paper of your batch</strong>. Every question number opens the real exam question with its full answer.</p>
 <p><strong>How to use it:</strong> finish all of 🔴 High. Then 🟡 Medium. Then revise both. Open 🟢 Lower only if time is left. Before every calculation, look at the <a href="#s12">small traps</a>.</p>
 <h2 id="s1">1. The analysis</h2>
-<p>I put every mark of the five 2026 papers (150 marks) under one skill. A mixed question goes under its main skill, so a count may differ by a mark or two.</p>
+<p>I put every mark of the six 2026 papers (180 marks) under one skill. A mixed question goes under its main skill, so a count may differ by a mark or two.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Priority</th>
 <th>Skill</th>
+<th>27 Dec regular</th>
 <th>26 Sep makeup</th>
 <th>19 Sep</th>
 <th>June Set 1</th>
@@ -35,6 +35,7 @@
 <tbody><tr>
 <td>🔴 1</td>
 <td><a href="#s2">One neuron, XOR, gates</a></td>
+<td>0</td>
 <td><strong>6</strong></td>
 <td>2</td>
 <td>5</td>
@@ -44,47 +45,52 @@
 </tr>
 <tr>
 <td>🔴 2</td>
-<td><a href="#s3">Weight update from gradients</a></td>
+<td><a href="#s3">Weight update, linear regression</a></td>
+<td><strong>6</strong></td>
 <td><strong>2</strong></td>
 <td>6</td>
 <td>5</td>
 <td>0</td>
-<td>0</td>
-<td><strong>13</strong></td>
+<td>6</td>
+<td><strong>25</strong></td>
 </tr>
 <tr>
 <td>🔴 3</td>
 <td><a href="#s4">Vanishing gradients, sigmoid, ReLU</a></td>
+<td><strong>1.5</strong></td>
 <td><strong>10</strong></td>
 <td>4</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>14</strong></td>
+<td><strong>15.5</strong></td>
 </tr>
 <tr>
 <td>🔴 4</td>
-<td><a href="#s5">CNN: parameters, size, receptive field, VGG</a></td>
+<td><a href="#s5">CNN: sizes, parameters, receptive field, convolution by hand, VGG</a></td>
+<td><strong>12</strong></td>
 <td><strong>6</strong></td>
 <td>12</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>18</strong></td>
+<td><strong>30</strong></td>
 </tr>
 <tr>
 <td>🔴 5</td>
 <td><a href="#s6">Forward pass and backpropagation</a></td>
 <td><strong>6</strong></td>
+<td><strong>6</strong></td>
 <td>0</td>
 <td>0</td>
 <td>5</td>
 <td>8</td>
-<td><strong>19</strong></td>
+<td><strong>25</strong></td>
 </tr>
 <tr>
 <td>🔴 6</td>
 <td><a href="#s7">Softmax and cross-entropy</a></td>
+<td>0</td>
 <td>0</td>
 <td>6</td>
 <td>5</td>
@@ -93,18 +99,20 @@
 <td><strong>16</strong></td>
 </tr>
 <tr>
-<td>🟡 7</td>
-<td><a href="#s8">Count a dense network, Keras, check a design</a></td>
+<td>🔴 7</td>
+<td><a href="#s8">Count a dense network, overfitting, check a design</a></td>
+<td><strong>4.5</strong></td>
 <td>0</td>
 <td>0</td>
 <td>12</td>
 <td>10</td>
 <td>5</td>
-<td><strong>27</strong></td>
+<td><strong>31.5</strong></td>
 </tr>
 <tr>
 <td>🟡 8</td>
 <td><a href="#s9">Explain: ML or deep learning, class imbalance</a></td>
+<td>0</td>
 <td>0</td>
 <td>0</td>
 <td>3</td>
@@ -114,13 +122,14 @@
 </tr>
 <tr>
 <td>🟢 9</td>
-<td><a href="#s10">Precision and recall; linear regression by hand</a></td>
+<td><a href="#s10">Precision and recall</a></td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td>12</td>
-<td><strong>12</strong></td>
+<td>0</td>
+<td>6</td>
+<td><strong>6</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -130,21 +139,24 @@
 <td>30</td>
 <td>30</td>
 <td>30</td>
-<td><strong>150</strong></td>
+<td>30</td>
+<td><strong>180</strong></td>
 </tr>
 </tbody></table></div>
 <p><strong>How the priority is set</strong></p>
 <ul>
-<li>🔴 <strong>High:</strong> asked in September 2026, which is the newest format.</li>
-<li>🟡 <strong>Medium:</strong> not in September, but in two or more other 2026 papers.</li>
+<li>🔴 <strong>High:</strong> asked in September or December 2026, the newest format.</li>
+<li>🟡 <strong>Medium:</strong> not in those, but in two or more other 2026 papers.</li>
 <li>🟢 <strong>Lower:</strong> in only one 2026 paper, or only in 2023-24.</li>
 </ul>
 <p><strong>What this says</strong></p>
 <ul>
-<li>The six 🔴 skills gave <strong>all 30 marks</strong> in both September papers, and 103 of 150 marks in all five.</li>
-<li>🔴 and 🟡 together gave <strong>138 of 150 marks</strong> (92%).</li>
-<li>Skills 1 to 4 were in <strong>both</strong> September papers, regular and makeup. Start there.</li>
+<li>The seven 🔴 skills gave <strong>all 30 marks</strong> in each of the three newest papers, and <strong>166 of 180 marks</strong> (92%) in all six.</li>
+<li><strong>In all three newest papers:</strong> weight update, vanishing gradients, CNN. Never skip these.</li>
+<li><strong>In two of the three:</strong> forward pass and backpropagation (6 marks each time), and XOR.</li>
+<li><strong>What moved up:</strong> counting a dense network and overfitting went from 🟡 to 🔴. Convolution by hand and linear regression from data were asked for the first time in the new format.</li>
 </ul>
+<p><strong>If you have time for only six questions:</strong> <a href="guide.html#q25">Q25</a>, <a href="guide.html#q48">Q48</a>, <a href="guide.html#q40">Q40</a>, <a href="guide.html#q45">Q45</a>, <a href="guide.html#q34">Q34</a>, <a href="guide.html#q3">Q3</a>.</p>
 <p>This shows what came before. It does not promise what will come.</p>
 <p><strong>Time needed</strong></p>
 <div class="scroll"><table>
@@ -155,12 +167,12 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>🔴 1 to 6</td>
-<td>30 + 15 + 20 + 40 + 40 + 20 = <strong>2 h 45 min</strong></td>
+<td>🔴 1 to 7</td>
+<td>30 + 25 + 20 + 50 + 40 + 20 + 45 = <strong>3 h 50 min</strong></td>
 </tr>
 <tr>
-<td>🟡 7 and 8</td>
-<td>45 + 15 = <strong>1 hour</strong></td>
+<td>🟡 8</td>
+<td><strong>15 min</strong></td>
 </tr>
 <tr>
 <td>Revision of both</td>
@@ -172,7 +184,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="s2">2. 🔴 One neuron, XOR, gates (30 min)</h2>
-<p><strong>In every 2026 paper.</strong> Learn: <a href="topic2.html#s5">the learning rule</a>, <a href="topic2.html#s7">why XOR fails</a>, <a href="topic2.html#s8">solving XOR</a>.</p>
+<p><strong>In every 2026 paper except 27 December.</strong> Learn: <a href="topic2.html#s5">the learning rule</a>, <a href="topic2.html#s7">why XOR fails</a>, <a href="topic2.html#s8">solving XOR</a>.</p>
 <p><strong>Steps to write</strong></p>
 <ol>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=w_1x_1+w_2x_2+b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat y=f(z)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span></span></span></span>, then error <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>y</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">=y-\hat y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span>.</li>
@@ -202,13 +214,14 @@
 <td><a href="guide.html#q5">Q5</a>: circles, why one line fails. <a href="guide.html#q6">Q6</a>: AND/OR network</td>
 </tr>
 </tbody></table></div>
-<h2 id="s3">3. 🔴 Weight update from gradients (15 min)</h2>
-<p><strong>The fastest marks in the paper.</strong> Learn: <a href="topic3.html#s4">learning rate and when to stop</a>.</p>
+<h2 id="s3">3. 🔴 Weight update, linear regression (25 min)</h2>
+<p><strong>In all three newest papers, and the fastest marks.</strong> Learn: <a href="topic3.html#s4">learning rate and when to stop</a>, <a href="topic3.html#s5">gradient from data</a>.</p>
 <p><strong>Steps to write</strong></p>
 <ol>
 <li>Average the gradients you are told to use: 1 for SGD, some for mini-batch, all for batch.</li>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msub><mo>=</mo><mi>w</mi><mo>−</mo><mi>η</mi><mtext> </mtext><mover accent="true"><mi>g</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">w_{new}=w-\eta\,\bar g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7622em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span>.</li>
 </ol>
+<p><strong>If the question gives data and not gradients</strong> (27 December): make a table with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span>, error <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat y-y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>, squared error, and error <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\times x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord mathnormal">x</span></span></span></span>. Loss <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span> sum of squares <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>÷</mo><mn>2</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">\div2N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">÷</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>. Gradient for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">w_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span> sum of errors <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>÷</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\div N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">÷</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>. Gradient for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">w_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span> sum of (error <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\times x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord mathnormal">x</span></span></span></span>) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>÷</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\div N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">÷</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>. Then update.</p>
 <p><strong>The reason to write:</strong> <em>&quot;Mini-batch is less noisy than SGD, makes more updates than batch, and uses the GPU well.&quot;</em></p>
 <p><strong>Common mistake:</strong> adding the gradients and not dividing by how many there are.</p>
 <div class="scroll"><table>
@@ -224,6 +237,10 @@
 </tr>
 <tr>
 <td><strong>Then</strong></td>
+<td><a href="guide.html#q45">Q45</a>: linear regression, one batch update, learning rates (27 December, 6 marks)</td>
+</tr>
+<tr>
+<td>If time</td>
 <td><a href="guide.html#q12">Q12</a>: batch, SGD, mini-batch (6 marks)</td>
 </tr>
 <tr>
@@ -232,7 +249,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="s4">4. 🔴 Vanishing gradients, sigmoid, ReLU (20 min)</h2>
-<p><strong>10 of 30 marks in the last makeup.</strong> Learn: <a href="topic5.html#s6">activation functions</a>, <a href="topic5.html#s7">vanishing and exploding</a>.</p>
+<p><strong>In all three newest papers, 10 of 30 marks in the last makeup.</strong> Learn: <a href="topic5.html#s6">activation functions</a>, <a href="topic5.html#s7">vanishing and exploding</a>.</p>
 <p><strong>Steps to write</strong></p>
 <ol>
 <li>Gradient at the first layer <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>g</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>×</mo><msup><mi>m</mi><mi>L</mi></msup></mrow><annotation encoding="application/x-tex">=g_{out}\times m^L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span></span></span></span></span></span></span></span>.</li>
@@ -301,8 +318,8 @@
 <td><a href="guide.html#q36">Q36</a>: why deep networks, theory (6 marks)</td>
 </tr>
 </tbody></table></div>
-<h2 id="s5">5. 🔴 CNN: parameters, size, receptive field, VGG (40 min)</h2>
-<p><strong>12 marks on 19 September, 6 in the makeup.</strong> Learn: <a href="topic6.html#s3">output size</a>, <a href="topic6.html#s4">parameters</a>, <a href="topic6.html#s5">why a CNN</a>, <a href="topic6.html#s6">receptive field</a>, <a href="topic7.html#s3">VGG</a>.</p>
+<h2 id="s5">5. 🔴 CNN: parameters, size, receptive field, by hand, VGG (50 min)</h2>
+<p><strong>12 marks on 27 December, 12 on 19 September, 6 in the makeup.</strong> Learn: <a href="topic6.html#s2">convolution by hand</a>,  <a href="topic6.html#s3">output size</a>, <a href="topic6.html#s4">parameters</a>, <a href="topic6.html#s5">why a CNN</a>, <a href="topic6.html#s6">receptive field</a>, <a href="topic7.html#s3">VGG</a>.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -330,6 +347,14 @@
 <td>Jump</td>
 <td>new jump <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span> old jump <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">\times S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></td>
 </tr>
+<tr>
+<td>One cell of a feature map</td>
+<td>multiply the window and the kernel cell by cell, then add</td>
+</tr>
+<tr>
+<td>Global average pooling</td>
+<td>one number for each channel, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>×</mo><mi>W</mi><mo>×</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">H\times W\times C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> becomes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></td>
+</tr>
 </tbody></table></div>
 <p><strong>The reasons to write</strong></p>
 <ul>
@@ -350,15 +375,23 @@
 </tr>
 <tr>
 <td><strong>Then</strong></td>
-<td><a href="guide.html#q39">Q39</a>: sizes, parameters, receptive field (6 marks)</td>
+<td><a href="guide.html#q48">Q48</a>: sizes, parameters, receptive field, global average pooling (27 December, 6 marks)</td>
 </tr>
 <tr>
 <td><strong>Then</strong></td>
+<td><a href="guide.html#q49">Q49</a>: convolution by hand, pooling, shifted image (27 December, 6 marks)</td>
+</tr>
+<tr>
+<td>If time</td>
+<td><a href="guide.html#q39">Q39</a>: the same skills as Q48 (6 marks)</td>
+</tr>
+<tr>
+<td>Read</td>
 <td><a href="guide.html#q43">Q43</a>: VGG sizes and first FC layer (6 marks)</td>
 </tr>
 </tbody></table></div>
 <h2 id="s6">6. 🔴 Forward pass and backpropagation (40 min)</h2>
-<p><strong>Question 1 of the last makeup, and 8 marks in March.</strong> Learn: <a href="topic5.html#s2">forward pass</a>, <a href="topic5.html#s3">output layer</a>, <a href="topic5.html#s4">hidden layer</a>.</p>
+<p><strong>6 marks in the last makeup, 6 on 27 December, 8 in March.</strong> Learn: <a href="topic5.html#s2">forward pass</a>, <a href="topic5.html#s3">output layer</a>, <a href="topic5.html#s4">hidden layer</a>.</p>
 <p><strong>Steps to write</strong></p>
 <ol>
 <li>Hidden: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">z=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> weights × inputs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mtext> </mtext><mi>b</mi></mrow><annotation encoding="application/x-tex">+\,b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span></span></span></span>, then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a=\sigma(z)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span></span></span></span> or ReLU.</li>
@@ -384,6 +417,10 @@
 </tr>
 <tr>
 <td><strong>Then</strong></td>
+<td><a href="guide.html#q46">Q46</a>: two hidden layers, ReLU, dead neuron (27 December, 6 marks)</td>
+</tr>
+<tr>
+<td>If time</td>
 <td><a href="guide.html#q26">Q26</a>: full pass with the hidden layer (8 marks)</td>
 </tr>
 <tr>
@@ -392,7 +429,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="s7">7. 🔴 Softmax and cross-entropy (20 min)</h2>
-<p><strong>In three of the five 2026 papers.</strong> Learn: <a href="topic4.html#s4">softmax</a>, <a href="topic4.html#s5">cross-entropy and the gradient</a>.</p>
+<p><strong>In three of the six 2026 papers, one of the three newest.</strong> Learn: <a href="topic4.html#s4">softmax</a>, <a href="topic4.html#s5">cross-entropy and the gradient</a>.</p>
 <p><strong>Steps to write</strong></p>
 <ol>
 <li>Find <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>z</mi></msup></mrow><annotation encoding="application/x-tex">e^z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span></span></span></span></span></span></span></span> for each class. Add them.</li>
@@ -422,8 +459,8 @@
 <td><a href="guide.html#q21">Q21</a>: 5 classes</td>
 </tr>
 </tbody></table></div>
-<h2 id="s8">8. 🟡 Count a dense network, Keras, check a design (45 min)</h2>
-<p><strong>27 marks in June and March, none in September.</strong> Learn: <a href="topic5.html#s5">count, draw, read Keras</a>, <a href="topic5.html#s8">check a design</a>, <a href="topic4.html#s6">which activation and loss</a>.</p>
+<h2 id="s8">8. 🔴 Count a dense network, overfitting, check a design (45 min)</h2>
+<p><strong>4.5 marks on 27 December, 27 in June and March.</strong> Learn: <a href="topic5.html#s5">count, draw, read Keras</a>, <a href="topic5.html#s8">check a design</a>, <a href="topic4.html#s6">which activation and loss</a>.</p>
 <p><strong>Steps to write</strong></p>
 <ol>
 <li>Write the chain, for example <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>→</mo><mn>64</mn><mo>→</mo><mn>32</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">30\to64\to32\to1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">64</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</li>
@@ -460,10 +497,14 @@
 </thead>
 <tbody><tr>
 <td><strong>First</strong></td>
-<td><a href="guide.html#q28">Q28</a>: read Keras code, 4,097 parameters</td>
+<td><a href="guide.html#q47">Q47</a>: count two designs, when to stop training (27 December, 6 marks)</td>
 </tr>
 <tr>
 <td><strong>Then</strong></td>
+<td><a href="guide.html#q28">Q28</a>: read Keras code, 4,097 parameters</td>
+</tr>
+<tr>
+<td>If time</td>
 <td><a href="guide.html#q33">Q33</a>: overfitting, compare two models</td>
 </tr>
 <tr>
@@ -487,7 +528,7 @@
 <td><a href="guide.html#q22">Q22</a></td>
 </tr>
 <tr>
-<td>Linear regression by hand, normal equation</td>
+<td>Normal equation</td>
 <td><a href="guide.html#q15">Q15</a></td>
 </tr>
 <tr>
@@ -631,4 +672,4 @@
 </tr>
 </tbody></table></div>
 <p><strong>Quick checks:</strong> sigmoid is between 0 and 1. Softmax adds to 1. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">P-y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> adds to 0. A negative gradient makes the weight go <strong>up</strong>.</p>
-<nav class="pager" aria-label="Previous and next"><a href="topic7.html">← Topic 7: Deep CNNs and transfer learning</a><a class="nx" href="guide.html">Question paper guide →</a></nav></article></main><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">1. The analysis</a><a href="#s2">2. 🔴 One neuron, XOR, gates (30 min)</a><a href="#s3">3. 🔴 Weight update from gradients (15 min)</a><a href="#s4">4. 🔴 Vanishing gradients, sigmoid, ReLU (20 min)</a><a href="#s5">5. 🔴 CNN: parameters, size, receptive field, VGG (40 min)</a><a href="#s6">6. 🔴 Forward pass and backpropagation (40 min)</a><a href="#s7">7. 🔴 Softmax and cross-entropy (20 min)</a><a href="#s8">8. 🟡 Count a dense network, Keras, check a design (45 min)</a><a href="#s9">9. 🟡 Explain: ML or deep learning, class imbalance (15 min)</a><a href="#s10">10. 🟢 Only if time is left</a><a href="#s11">11. Revision (45 min)</a><a href="#s12">12. Small traps: where marks are lost</a></nav><script src="notes.js"></script></body></html>
+<nav class="pager" aria-label="Previous and next"><a href="topic7.html">← Topic 7: Deep CNNs and transfer learning</a><a class="nx" href="guide.html">Question paper guide →</a></nav></article></main><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">1. The analysis</a><a href="#s2">2. 🔴 One neuron, XOR, gates (30 min)</a><a href="#s3">3. 🔴 Weight update, linear regression (25 min)</a><a href="#s4">4. 🔴 Vanishing gradients, sigmoid, ReLU (20 min)</a><a href="#s5">5. 🔴 CNN: parameters, size, receptive field, by hand, VGG (50 min)</a><a href="#s6">6. 🔴 Forward pass and backpropagation (40 min)</a><a href="#s7">7. 🔴 Softmax and cross-entropy (20 min)</a><a href="#s8">8. 🔴 Count a dense network, overfitting, check a design (45 min)</a><a href="#s9">9. 🟡 Explain: ML or deep learning, class imbalance (15 min)</a><a href="#s10">10. 🟢 Only if time is left</a><a href="#s11">11. Revision (45 min)</a><a href="#s12">12. Small traps: where marks are lost</a></nav><script src="notes.js"></script></body></html>

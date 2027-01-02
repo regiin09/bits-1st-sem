@@ -6,16 +6,16 @@ These notes start from the exam question. You need only multiplying, adding and 
 
 ## What the exam asks from this topic
 
-CNN was 6 marks in **both** September 2026 papers. Three formulas cover most of it.
+CNN was 12 marks on 27 December 2026 and 6 in each September 2026 paper. Three formulas cover most of it.
 
 | Priority | Question | Where | Seen in |
 |---|---|---|---|
-| 🔴 High | Output size after each layer | Section 2 | 19 Sep Q3a, Q5a |
-| 🔴 High | Parameters: conv layer, first FC layer, dense design | Section 3 | 26 Sep Q5, 19 Sep Q3b, Q5b |
-| 🔴 High | Receptive field and jump | Section 5 | 19 Sep Q3c, d (4 marks) |
+| 🔴 High | Output size after each layer | Section 2 | 27 Dec Q4a; 19 Sep Q3a, Q5a |
+| 🔴 High | Parameters: conv layer, first FC layer, dense design | Section 3 | 27 Dec Q4b, d; 26 Sep Q5; 19 Sep Q3b, Q5b |
+| 🔴 High | Receptive field and jump | Section 5 | 27 Dec Q4c; 19 Sep Q3c, d (4 marks) |
 | 🔴 High | Why CNN needs fewer parameters | Section 4 | 26 Sep Q5d |
-| 🟡 Medium | Compute a feature map by hand | Section 1 | EC-3 May 2026 Q5, slides |
-| 🟡 Medium | Max and average pooling | Section 6 | slides, question bank |
+| 🔴 High | Compute a feature map by hand | Section 1 | 27 Dec Q5 (6 marks), EC-3 May 2026 Q5, slides |
+| 🔴 High | Max and average pooling | Section 6 | 27 Dec Q5b, c; slides, question bank |
 | 🟢 Lower | Dilated convolution, multi-channel | Section 7 | slides |
 
 **Short of time?** Sections 2, 3 and 5.

@@ -6,7 +6,7 @@ These notes start from the exam question. You need only adding, multiplying and 
 
 ## What the exam asks from this topic
 
-This topic is in **all 7** EC-2 papers, about 7 marks on average.
+This topic is in **7 of the 8** EC-2 papers, about 6 marks on average. It was not in the newest one (27 December 2026).
 
 | Priority | Question | Where | Seen in |
 |---|---|---|---|

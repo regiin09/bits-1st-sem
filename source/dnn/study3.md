@@ -9,8 +9,9 @@ These notes start from the exam question. You need Topic 2's net input ($z=wx+b$
 | Priority | Question | Where | Seen in |
 |---|---|---|---|
 | 🔴 High | Batch, SGD and mini-batch update from given gradients | Section 1 | 19 Sep Q2 (6 marks), 26 Sep Q3 |
-| 🔴 High | Update several weights; learning rate too big; when to stop | Sections 2, 3 | June S1 Q4 |
-| 🟡 Medium | Gradient from data, one batch update, normal equation | Sections 4, 5 | March 2026 Q4 |
+| 🔴 High | Update several weights; learning rate too big; when to stop | Sections 2, 3 | 27 Dec Q1c, June S1 Q4 |
+| 🔴 High | Gradient from data, one batch update | Section 4 | 27 Dec Q1 (6 marks), March 2026 Q4 |
+| 🟡 Medium | Normal equation | Section 5 | March 2026 Q4 |
 | 🟢 Lower | Minimise a formula with a few steps; best learning rate | Section 6 | 2023 papers |
 | 🟢 Lower | MSE, RMSE, MAE, $R^2$; feature scaling | Section 7 | slides, Module 3 |
 

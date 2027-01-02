@@ -29,19 +29,19 @@ Past papers show what is likely, not what is certain.
 
 ### Which topics
 
-I counted the marks per topic in each paper (section 1 has the full table). **How the priority is set:** 🔴 High means the topic is in at least 6 of the 7 papers, or in both September 2026 papers. 🟡 Medium means it is in one September 2026 paper. 🟢 Lower is the rest. **Order** is the order to study.
+I counted the marks per topic in each paper (section 1 has the full table). **How the priority is set:** 🔴 High means the topic is in at least 6 of the 8 papers, or in all three newest papers. 🟡 Medium means it is in one of the three newest. 🟢 Lower is the rest. **Order** is the order to study.
 
-| Priority | Order | Topic | Average out of 30 | Papers (of 7) | September 2026 (regular, makeup) |
+| Priority | Order | Topic | Average out of 30 | Papers (of 8) | Newest: 27 Dec regular, 26 Sep makeup, 19 Sep regular |
 |---|---|---|---|---|---|
-| 🔴 High | 4 | **Topic 5** [Deep feedforward networks, backpropagation](topic5.html) | 10.4 | 7 | 4, **16** |
-| 🔴 High | 1 | **Topic 2** [Neuron and perceptron](topic2.html) | 7.0 | 7 | 2, **6** |
-| 🔴 High | 2 | **Topic 3** [Linear regression and gradient descent](topic3.html) | 4.7 | 6 | **6**, 2 |
-| 🔴 High | 3 | **Topic 4** [Classification: sigmoid, softmax, cross-entropy](topic4.html) | 4.6 | 6 | **6**, 0 |
-| 🔴 High | 5 | **Topic 6** [CNN basics](topic6.html) | 1.7 | 2 | **6**, **6** |
-| 🟡 Medium | 6 | **Topic 7** [Deep CNNs and transfer learning](topic7.html) | 0.9 | 1 | **6**, 0 |
-| 🟢 Lower | 7 | **Topic 1** [Introduction to deep learning](topic1.html) | 0.7 | 2 | 0, 0 |
+| 🔴 High | 4 | **Topic 5** [Deep feedforward networks, backpropagation](topic5.html) | 10.6 | 8 | **12**, **16**, 4 |
+| 🔴 High | 1 | **Topic 2** [Neuron and perceptron](topic2.html) | 6.1 | 7 | 0, **6**, 2 |
+| 🔴 High | 2 | **Topic 3** [Linear regression and gradient descent](topic3.html) | 4.9 | 7 | **6**, 2, **6** |
+| 🔴 High | 3 | **Topic 4** [Classification: sigmoid, softmax, cross-entropy](topic4.html) | 4.0 | 6 | 0, 0, **6** |
+| 🔴 High | 5 | **Topic 6** [CNN basics](topic6.html) | 3.0 | 3 | **12**, **6**, **6** |
+| 🟡 Medium | 6 | **Topic 7** [Deep CNNs and transfer learning](topic7.html) | 0.8 | 1 | 0, 0, **6** |
+| 🟢 Lower | 7 | **Topic 1** [Introduction to deep learning](topic1.html) | 0.6 | 2 | 0, 0, 0 |
 
-**Do not be fooled by the low CNN average.** The older papers did not have CNN in EC-2. The two newest papers do: CNN and VGG gave **12 of 30 marks** on 19 September and 6 of 30 on 26 September.
+**Do not be fooled by the low CNN average.** The older papers did not have CNN in EC-2. All three newest papers do: 12 marks on 27 December, 6 on 26 September, and 12 with VGG on 19 September.
 
 ### If you are taking the makeup exam
 
@@ -78,9 +78,10 @@ We have **two makeup papers**: 26 September 2026 and 2023-24. The September one 
 1. 🔴 The four skills marked "In both": Q3, Q13, Q34, Q40.
 2. 🔴 Forward pass and output gradients: Q25.
 3. 🔴 Softmax and cross-entropy: Q19. It was not in the last makeup, but it is in most papers.
-4. 🟡 Output size and receptive field: Q39. Then VGG: Q43.
-5. 🟡 One epoch of the perceptron rule: Q7.
-6. 🟢 Read once: precision and recall, Keras code, ResNet, transfer learning.
+4. 🔴 Your batch's regular paper: Q48 and Q49 (CNN), Q45 (linear regression), Q46, Q47.
+5. 🟡 VGG: Q43.
+6. 🟡 One epoch of the perceptron rule: Q7.
+7. 🟢 Read once: precision and recall, Keras code, ResNet, transfer learning.
 
 ### Which concepts: do these eight without notes
 
@@ -97,7 +98,7 @@ We have **two makeup papers**: 26 September 2026 and 2023-24. The September one 
 
 ### Best order when time is short
 
-1. **Topic 2.** Needs nothing else. XOR or a gate is in every paper.
+1. **Topic 2.** Needs nothing else. XOR or a gate is in 7 of the 8 papers.
 2. **Topic 3.** Only the update rule. About 20 minutes gives you 2 to 6 easy marks.
 3. **Topic 4.** Softmax and cross-entropy. Always the same three steps.
 4. **Topic 5.** The biggest one. It uses Topics 2 to 4.
@@ -1987,6 +1988,7 @@ Marks per topic in each paper. I placed each part under the topic it needs most,
 
 | Paper | T1 | T2 | T3 | T4 | T5 | T6 | T7 | Total |
 |---|---|---|---|---|---|---|---|---|
+| 27 Dec 2026 regular | 0 | 0 | 6 | 0 | 12 | 12 | 0 | 30 |
 | 26 Sep 2026 makeup | 0 | 6 | 2 | 0 | 16 | 6 | 0 | 30 |
 | 19 Sep 2026 regular | 0 | 2 | 6 | 6 | 4 | 6 | 6 | 30 |
 | June 2026 Set 1 | 3 | 5 | 5 | 5 | 12 | 0 | 0 | 30 |
@@ -1994,7 +1996,7 @@ Marks per topic in each paper. I placed each part under the topic it needs most,
 | March 2026 | 0 | 5 | 6 | 6 | 13 | 0 | 0 | 30 |
 | 2023-24 regular | 0 | 15 | 5 | 5 | 5 | 0 | 0 | 30 |
 | 2023-24 makeup | 0 | 11 | 9 | 5 | 5 | 0 | 0 | 30 |
-| **Average** | 0.7 | 7.0 | 4.7 | 4.6 | 10.4 | 1.7 | 0.9 | 30 |
+| **Average** | 0.6 | 6.1 | 4.9 | 4.0 | 10.6 | 3.0 | 0.8 | 30 |
 
 **What changed:** the 2023 papers liked drawing networks and derivations. The 2026 papers like numbers with a short "explain why". Transfer learning has not been asked in any of these EC-2 papers, but it is in the session 8 slides, so read it once.
 
@@ -2002,20 +2004,22 @@ Marks per topic in each paper. I placed each part under the topic it needs most,
 
 | Priority | Type | Seen in | Go to |
 |---|---|---|---|
-| 🔴 High | Forward pass (and backprop) on a small network | 26 Sep Q1, March Q3, June S2 Q6 | Q25, Q26, Q27 |
+| 🔴 High | Forward pass (and backprop) on a small network | 27 Dec Q2, 26 Sep Q1, March Q3, June S2 Q6 | Q25, Q46, Q26, Q27 |
 | 🔴 High | XOR or non-separable data: why it fails, design an MLP | 26 Sep Q2, 19 Sep Q1a, June S1 Q2, June S2 Q4 | Q3, Q4, Q5 |
-| 🔴 High | Count parameters of a dense network | June S1 Q3, Q5, Q6; June S2 Q2, Q3, Q5; March Q5 | Q28 to Q33 |
+| 🔴 High | Count parameters of a dense network | 27 Dec Q3b; June S1 Q3, Q5, Q6; June S2 Q2, Q3, Q5; March Q5 | Q47, Q28 to Q33 |
 | 🔴 High | Softmax + cross-entropy (+ gradient) | 19 Sep Q4, June S1 Q6, June S2 Q5 | Q19, Q20, Q21 |
+| 🔴 High | Linear regression from data: loss, gradients, one update | 27 Dec Q1, March Q4 | Q45, Q15 |
 | 🔴 High | Weight update from given gradients | 19 Sep Q2, 26 Sep Q3, June S1 Q4 | Q12, Q13, Q14 |
-| 🔴 High | CNN shapes and parameters | 19 Sep Q3, Q5; 26 Sep Q5 | Q39, Q40, Q43 |
-| 🔴 High | Vanishing and exploding gradients | 26 Sep Q3d, Q4; 19 Sep Q1c | Q34, Q35, Q36 |
-| 🟡 Medium | Receptive field and jump | 19 Sep Q3c, d | Q39 |
+| 🔴 High | CNN shapes and parameters | 27 Dec Q4; 19 Sep Q3, Q5; 26 Sep Q5 | Q48, Q39, Q40, Q43 |
+| 🔴 High | Feature map and pooling by hand | 27 Dec Q5 | Q49 |
+| 🔴 High | Vanishing and exploding gradients | 27 Dec Q3a; 26 Sep Q3d, Q4; 19 Sep Q1c | Q34, Q35, Q36, Q47 |
+| 🔴 High | Receptive field and jump | 27 Dec Q4c; 19 Sep Q3c, d | Q48, Q39 |
 | 🟡 Medium | Derive $\hat y-y$ | 26 Sep Q1b, both 2023 papers | Q23, Q24 |
 | 🟡 Medium | Keras code: draw, count, explain | June S1 Q3, June S2 Q3 | Q28, Q29 |
 | 🟡 Medium | Gates: design a network from a boolean function or shape | March Q2, 2023 papers | Q6, Q8 to Q11 |
-| 🟡 Medium | Validate or compare architectures, overfitting | June S1 Q1b, Q5; March Q5 | Q31, Q32, Q33 |
+| 🔴 High | Validate or compare architectures, overfitting | 27 Dec Q3c, d; June S1 Q1b, Q5; March Q5 | Q47, Q31, Q32, Q33 |
 | 🟢 Lower | Threshold, precision, recall, F1 | March Q1 | Q22 |
-| 🟢 Lower | Linear regression step + normal equation | March Q4 | Q15 |
+| 🟢 Lower | Normal equation | March Q4 | Q15 |
 | 🟢 Lower | Computational graph | both 2023 papers | Q37, Q38 |
 | 🟢 Lower | Optimal learning rate, error surface | both 2023 papers | Q17, Q18 |
 
@@ -2113,7 +2117,7 @@ $$z=\begin{bmatrix}0.5(1)-0.3(2)+0.2\\0.1(1)+0.4(2)-0.5\end{bmatrix}=\begin{bmat
 
 ## 7. Newest paper: 27 December 2026 (regular, your batch)
 
-Five questions of 6 marks, 2 hours. The marks counts in the sections above were made before this paper and do not include it.
+Five questions of 6 marks, 2 hours. The priorities above include this paper.
 
 | Question | What it asked | Marks | Learn it in | Here |
 |---|---|---|---|---|

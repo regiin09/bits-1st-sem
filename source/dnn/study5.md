@@ -1,6 +1,6 @@
 # DNN Topic 5: Deep Feedforward Networks and Backpropagation
 
-This is the biggest topic: about 10 marks on average, and 16 of 30 on 26 September 2026. You need Topic 2 (net input), Topic 3 (update rule) and Topic 4 ($\hat y-y$).
+This is the biggest topic: about 10 marks on average, 16 of 30 on 26 September 2026 and 12 of 30 on 27 December 2026. You need Topic 2 (net input), Topic 3 (update rule) and Topic 4 ($\hat y-y$).
 
 **In one line:** go forward layer by layer to get the prediction. Go backward layer by layer to find how much each weight is to blame. Then update.
 
@@ -8,12 +8,12 @@ This is the biggest topic: about 10 marks on average, and 16 of 30 on 26 Septemb
 
 | Priority | Question | Where | Seen in |
 |---|---|---|---|
-| 🔴 High | Forward pass on a small network | Section 1 | 26 Sep Q1, March Q3, June S2 Q6 |
-| 🔴 High | Backpropagation: $\delta$, gradients, update | Sections 2, 3 | 26 Sep Q1, March Q3 (8 marks) |
-| 🔴 High | Count parameters; draw the network; read Keras code | Section 4 | all June papers, March Q5 |
-| 🔴 High | Vanishing and exploding gradients | Section 6 | 26 Sep Q3d, Q4; 19 Sep Q1c |
+| 🔴 High | Forward pass on a small network | Section 1 | 27 Dec Q2, 26 Sep Q1, March Q3, June S2 Q6 |
+| 🔴 High | Backpropagation: $\delta$, gradients, update | Sections 2, 3 | 27 Dec Q2, 26 Sep Q1, March Q3 (8 marks) |
+| 🔴 High | Count parameters; draw the network; read Keras code | Section 4 | 27 Dec Q3b, all June papers, March Q5 |
+| 🔴 High | Vanishing and exploding gradients | Section 6 | 27 Dec Q3a; 26 Sep Q3d, Q4; 19 Sep Q1c |
 | 🟡 Medium | Activations: values, slopes, which one | Section 5 | 26 Sep Q3c, June papers |
-| 🟡 Medium | Overfitting, depth against width, check a design | Section 7 | June S1 Q1b, Q5; March Q5 |
+| 🔴 High | Overfitting, depth against width, check a design | Section 7 | 27 Dec Q3c, d; June S1 Q1b, Q5; March Q5 |
 | 🟢 Lower | Computational graph | Section 8 | 2023 papers |
 
 **Short of time?** Sections 1, 2, 4 and 6.
