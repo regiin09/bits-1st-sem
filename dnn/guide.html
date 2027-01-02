@@ -10,11 +10,65 @@
 <a href="topic5.html" data-l="5"><b>5</b><span>Deep feedforward networks</span></a>
 <a href="topic6.html" data-l="6"><b>6</b><span>CNN basics</span></a>
 <a href="topic7.html" data-l="7"><b>7</b><span>Deep CNNs and transfer learning</span></a>
+<a href="priority.html"><span>Priority plan</span></a>
 <a href="guide.html" aria-current="page"><span>Question paper guide</span></a>
 <a href="formulas.html"><span>Formulas to memorise</span></a></nav>
 <main><article><h1>DNN Question Paper Guide (EC-2: Topics 1–7)</h1>
 <p>What the past mid-semester papers ask, in what order to study it, and which official answers to be careful with.</p>
 <p><strong>What I read.</strong> Seven EC-2 papers, every question: 26 September 2026 (makeup), 19 September 2026 (regular), June 2026 Set 1 and Set 2, March 2026, and the two 2023-24 papers (regular and makeup). I also went through the EC-3 papers for CNN questions, the 49-question practice bank, and all your slides.</p>
+<p><strong>The seven EC-2 papers, and where the files are</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Type</th>
+<th>Folder</th>
+<th>Questions here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>26 September 2026</td>
+<td><strong>Makeup</strong></td>
+<td><code>new/qp</code></td>
+<td>Q3, Q13, Q25, Q34, Q35, Q40</td>
+</tr>
+<tr>
+<td>19 September 2026</td>
+<td>Regular</td>
+<td><code>new/qp</code></td>
+<td>Q12, Q19, Q36, Q39, Q43</td>
+</tr>
+<tr>
+<td>June 2026 Set 1</td>
+<td>Regular</td>
+<td><code>new/qp</code></td>
+<td>Q1, Q4, Q14, Q20, Q28, Q31, Q32</td>
+</tr>
+<tr>
+<td>June 2026 Set 2</td>
+<td>Regular</td>
+<td><code>new/qp</code></td>
+<td>Q2, Q5, Q21, Q27, Q29, Q30</td>
+</tr>
+<tr>
+<td>March 2026</td>
+<td>Regular</td>
+<td>DNN Previous Year Papers</td>
+<td>Q6, Q15, Q22, Q26, Q33</td>
+</tr>
+<tr>
+<td>2023-24</td>
+<td><strong>Makeup</strong></td>
+<td>DNN Previous Year Papers</td>
+<td>Q7, Q11, Q16, Q18, Q23, Q38</td>
+</tr>
+<tr>
+<td>2023-24</td>
+<td>Regular</td>
+<td>DNN Previous Year Papers</td>
+<td>Q8, Q9, Q10, Q17, Q24, Q37</td>
+</tr>
+</tbody></table></div>
 <p><strong>The newest format (September 2026):</strong> closed book, <strong>2 hours</strong>, 5 questions of 6 marks each, 30 marks, 30% weight. Scientific calculators are allowed. June 2026 had 6 questions of 5 marks. That is 4 minutes per mark.</p>
 <p><strong>Not for EC-2 (skip for now):</strong> RNN, LSTM, GRU, attention, transformers, optimisers such as Adam, and regularisation in depth (sessions 9 to 16). They come in EC-3. The handout says EC-2 covers sessions 1 to 8.</p>
 <h2 id="s1">What to focus on for good marks</h2>
@@ -90,6 +144,119 @@
 </tr>
 </tbody></table></div>
 <p><strong>Do not be fooled by the low CNN average.</strong> The older papers did not have CNN in EC-2. The two newest papers do: CNN and VGG gave <strong>12 of 30 marks</strong> on 19 September and 6 of 30 on 26 September.</p>
+<h3>If you are taking the makeup exam</h3>
+<p>We have <strong>two makeup papers</strong>: 26 September 2026 and 2023-24. The September one is the best guide, because it has the newest format. Two papers are few, so treat this as likely, not certain.</p>
+<p><strong>What the 26 September makeup asked</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What it asked</th>
+<th>Marks</th>
+<th>Learn it in</th>
+<th>Practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Forward pass, show that the error is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat y-y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>, gradients of the output weights</td>
+<td>6</td>
+<td><a href="topic5.html">Topic 5</a>, sections 1, 2</td>
+<td>Q25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>One neuron, one learning step, XOR: why it fails, a network that works</td>
+<td>6</td>
+<td><a href="topic2.html">Topic 2</a>, sections 1, 4, 6, 7</td>
+<td>Q3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SGD and mini-batch update, sigmoid and its slope, sigmoid against ReLU</td>
+<td>6</td>
+<td><a href="topic3.html">Topic 3</a>; <a href="topic5.html">Topic 5</a>, section 5</td>
+<td>Q13, Q35</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vanishing and exploding gradients: two numbers, the effect, two fixes</td>
+<td>6</td>
+<td><a href="topic5.html">Topic 5</a>, section 6</td>
+<td>Q34</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Parameters of a dense design and a CNN design, why a CNN needs fewer</td>
+<td>6</td>
+<td><a href="topic6.html">Topic 6</a>, sections 3, 4</td>
+<td>Q40</td>
+</tr>
+</tbody></table></div>
+<p><strong>About half is explaining.</strong> By my count, 16 marks were calculation and 14 were &quot;show&quot;, &quot;explain&quot; or &quot;propose&quot;. Practise writing the reasons, not only the numbers.</p>
+<p><strong>Regular paper against makeup paper, one week apart (September 2026)</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Skill</th>
+<th>Regular, 19 Sep</th>
+<th>Makeup, 26 Sep</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In both</td>
+<td>XOR: why one perceptron fails</td>
+<td>Q1</td>
+<td>Q2</td>
+</tr>
+<tr>
+<td>In both</td>
+<td>New weight from given gradients</td>
+<td>Q2</td>
+<td>Q3</td>
+</tr>
+<tr>
+<td>In both</td>
+<td>Vanishing gradients</td>
+<td>Q1</td>
+<td>Q3, Q4</td>
+</tr>
+<tr>
+<td>In both</td>
+<td>Parameters of conv and first FC layers</td>
+<td>Q3, Q5</td>
+<td>Q5</td>
+</tr>
+<tr>
+<td>Only one</td>
+<td>Softmax and cross-entropy</td>
+<td>Q4</td>
+<td>not asked</td>
+</tr>
+<tr>
+<td>Only one</td>
+<td>Output size and receptive field</td>
+<td>Q3</td>
+<td>not asked</td>
+</tr>
+<tr>
+<td>Only one</td>
+<td>Forward pass and gradients</td>
+<td>not asked</td>
+<td>Q1</td>
+</tr>
+</tbody></table></div>
+<p><strong>What the older makeup (2023-24) asked:</strong> the perceptron rule for one epoch (Q7), the softmax derivative (Q23), a network for a rectangle (Q11), gradient descent on a formula (Q16), the sigmoid graph (Q38) and an error surface (Q18). It had no CNN.</p>
+<p><strong>Order for the last evening</strong></p>
+<ol>
+<li>🔴 The four skills marked &quot;In both&quot;: Q3, Q13, Q34, Q40.</li>
+<li>🔴 Forward pass and output gradients: Q25.</li>
+<li>🔴 Softmax and cross-entropy: Q19. It was not in the last makeup, but it is in most papers.</li>
+<li>🟡 Output size and receptive field: Q39. Then VGG: Q43.</li>
+<li>🟡 One epoch of the perceptron rule: Q7.</li>
+<li>🟢 Read once: precision and recall, Keras code, ResNet, transfer learning.</li>
+</ol>
 <h3>Which concepts: do these eight without notes</h3>
 <div class="scroll"><table>
 <thead>
@@ -3009,4 +3176,4 @@ three Conv layers with 256 filters, <span class="katex"><span class="katex-mathm
 <li><strong>For &quot;explain&quot; parts, use three pieces:</strong> what it is, why it happens, one number or example.</li>
 <li><strong>Do the short numerical questions first</strong> (update rule, softmax, CNN sizes). They take 5 minutes each.</li>
 </ul>
-<nav class="pager" aria-label="Previous and next"><a href="topic7.html">← Topic 7: Deep CNNs and transfer learning</a><a class="nx" href="formulas.html">Formulas to memorise →</a></nav></article></main><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">What to focus on for good marks</a><a href="#s2">Real exam questions for the seven topics</a><a href="#s3">1. Where the marks come from</a><a href="#s4">2. The question types that keep coming back</a><a href="#s5">3. Mistakes in the official answer keys</a><a href="#s6">4. Word problems: how to turn a paragraph into numbers</a><a href="#s7">5. A study order</a><a href="#s8">6. How to collect marks</a></nav><script src="notes.js"></script></body></html>
+<nav class="pager" aria-label="Previous and next"><a href="priority.html">← Priority plan</a><a class="nx" href="formulas.html">Formulas to memorise →</a></nav></article></main><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">What to focus on for good marks</a><a href="#s2">Real exam questions for the seven topics</a><a href="#s3">1. Where the marks come from</a><a href="#s4">2. The question types that keep coming back</a><a href="#s5">3. Mistakes in the official answer keys</a><a href="#s6">4. Word problems: how to turn a paragraph into numbers</a><a href="#s7">5. A study order</a><a href="#s8">6. How to collect marks</a></nav><script src="notes.js"></script></body></html>
