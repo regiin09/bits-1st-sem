@@ -12,7 +12,7 @@ The exam is closed book. This page has only what you must know by heart, each wi
 | 2 | $\sigma(z)=\dfrac1{1+e^{-z}}$, $\ \sigma'=\sigma(1-\sigma)$ | squash into 0 to 1; slope = me × (1 − me) | forward pass, 26 Sep Q3 |
 | 3 | $\hat y_k=\dfrac{e^{z_k}}{\sum_je^{z_j}}$ | exp, add, divide | 19 Sep Q4, both June sets |
 | 4 | $L=-\ln(\hat y_{\text{true}})$ | minus ln of the true class | after every softmax |
-| 5 | $\delta=\hat y-y$ | guess minus truth | backprop, 26 Sep Q1 |
+| 5 | $\dfrac{\partial L}{\partial z}=\delta=\hat y-y$ | guess minus truth | backprop, 26 Sep Q1 |
 | 6 | $\dfrac{\partial L}{\partial w}=\delta\times(\text{input of that weight})$ | error × what the wire carries | backprop |
 | 7 | $w\leftarrow w-\eta\,g$ | walk downhill | 19 Sep Q2, 26 Sep Q3 |
 | 8 | dense layer: $(n_{in}+1)\times n_{out}$ | +1 is the bias | June papers |
@@ -38,7 +38,7 @@ The exam is closed book. This page has only what you must know by heart, each wi
 
 **Four components, "Do My Own Learning":** **D**ata, **M**odel, **O**bjective function (loss), **L**earning algorithm.
 
-**Why DL works now, "DCA":** more **D**ata, more **C**ompute (GPUs), better **A**lgorithms.
+**Why DL works now, "DCM":** more **D**ata, faster **C**omputers (GPUs), better **M**ethods.
 
 See [Topic 1](topic1.html).
 
@@ -99,7 +99,13 @@ $$\text{BCE}=-[y\ln\hat y+(1-y)\ln(1-\hat y)]$$
 
 **Trick for BCE:** $y=1$ keeps $-\ln\hat y$. $y=0$ keeps $-\ln(1-\hat y)$. Only one half is alive.
 
-**Gradient for all three rows:** $\hat y-y$ (with respect to $z$, using $\frac12(\hat y-y)^2$ for regression).
+$$\text{Softmax loss}=-\ln(P\text{ of the true class})$$
+
+**Gradient for every row:** $\dfrac{\partial L}{\partial z}=\hat y-y$ (using $\frac12(\hat y-y)^2$ for regression). For softmax it is written $\dfrac{\partial L}{\partial z_i}=P_i-y_i$.
+
+**Then the update:** $z_{new}=z-\eta\dfrac{\partial L}{\partial z}$. A negative gradient makes $z$ go **up**. Example (Q19): $2-0.1\times(-0.335)=2.0335$.
+
+**One-hot target:** softmax has exactly **one** true class, such as $[1,0,0]$. If two answers can be true together, such as $[1,1,0]$, it is multi-label: use a sigmoid on each output.
 
 Going backwards from a probability: $z=\ln\dfrac{p}{1-p}$.
 
