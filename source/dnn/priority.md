@@ -318,9 +318,31 @@ $11\times20+21\times5=220+105=\mathbf{325}$.
 
 </div></details>
 
+12. Write the cross-entropy loss for a sigmoid output, and for softmax.
+<details class="ans"><summary>Show answer</summary><div>
+
+**Sigmoid (binary):** $L=-\left[\,y\ln\hat y+(1-y)\ln(1-\hat y)\,\right]$
+
+**Softmax (many classes):** $L=-\ln(P\text{ of the true class})$
+
+**To remember:** the loss is always $-\ln$ of the probability given to the **right answer**. If $y=1$ use $\hat y$. If $y=0$ use $1-\hat y$.
+
+</div></details>
+
+13. Scores $z=[2,1,0]$, true class 1, $\eta=0.1$. Probabilities, loss, gradient, and does $z_1$ go up or down? (Full question: [Q19](guide.html#q19))
+<details class="ans"><summary>Show answer</summary><div>
+
+1. $e^2,e^1,e^0=7.389,\ 2.718,\ 1$. Sum $=11.107$.
+2. Divide each by the sum: $P=[0.665,\ 0.245,\ 0.090]$. They add to 1.
+3. Loss $=-\ln(0.665)=\mathbf{0.408}$. Press **ln**, not log.
+4. True class 1 means $y=[1,0,0]$. Gradient $=P-y=[-0.335,\ 0.245,\ 0.090]$. They add to 0.
+5. $z_1=2-0.1\times(-0.335)=\mathbf{2.0335}$. It goes **up**, because minus a negative is plus.
+
+</div></details>
+
 **Last look:** the [formulas page](formulas.html).
 
-**If time is short:** do only the questions marked **First** in the six 🔴 parts, and Q35. That is the whole last makeup paper, plus softmax.
+**If time is short:** do only the questions marked **First** in the seven 🔴 parts, and Q35. That covers the whole last makeup paper, plus softmax, counting parameters and overfitting.
 
 ## 12. Small traps: where marks are lost
 
