@@ -327,6 +327,8 @@ $11\times20+21\times5=220+105=\mathbf{325}$.
 
 **To remember:** the loss is always $-\ln$ of the probability given to the **right answer**. If $y=1$ use $\hat y$. If $y=0$ use $1-\hat y$.
 
+**Only one class is true in softmax:** the target is $[1,0,0]$, $[0,1,0]$ or $[0,0,1]$. So the loss has only one term. If two answers can be true together, such as $[1,1,0]$, it is multi-label: use a sigmoid on each output, not softmax.
+
 </div></details>
 
 13. Scores $z=[2,1,0]$, true class 1, $\eta=0.1$. Probabilities, loss, gradient, and does $z_1$ go up or down? (Full question: [Q19](guide.html#q19))
