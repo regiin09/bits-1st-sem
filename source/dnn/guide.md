@@ -1158,6 +1158,15 @@ $$\delta^{(2)}=\frac{\partial L}{\partial\hat y}\cdot\frac{\partial\hat y}{\part
 
 The first piece comes from $-\frac y{\hat y}+\frac{1-y}{1-\hat y}$. (Full steps are in Q24.)
 
+**Easy way to see it (put $y=1$, as in this question):**
+
+1. The loss becomes $L=-\ln\hat y$.
+2. Slope of the loss: $-\dfrac1{\hat y}$.
+3. Slope of the sigmoid: $\hat y(1-\hat y)$.
+4. Multiply: $-\dfrac1{\hat y}\times\hat y(1-\hat y)=-(1-\hat y)=\hat y-1=\hat y-y$.
+
+Check with numbers: $-\frac1{0.557}\times0.557\times0.443=-0.443$, and $0.557-1=-0.443$. In the exam, write the general version above. This one is to understand it.
+
 Next, $z^{(2)}=w_1a_1+w_2a_2+b$, so $\partial z^{(2)}/\partial w_j=a_j$. Therefore:
 
 $$\boxed{\frac{\partial L}{\partial W^{(2)}}=\delta^{(2)}\,a^{(1)}=(\hat y-y)\,a^{(1)}}$$
