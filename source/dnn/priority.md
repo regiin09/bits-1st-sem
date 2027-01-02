@@ -340,6 +340,23 @@ $11\times20+21\times5=220+105=\mathbf{325}$.
 
 </div></details>
 
+14. What does $\dfrac{\partial L}{\partial z}$ mean, and what is it equal to?
+<details class="ans"><summary>Show answer</summary><div>
+
+It is the **gradient**: how much the loss changes when $z$ changes a little.
+
+| Gradient | Formula | Used for |
+|---|---|---|
+| Softmax + cross-entropy | $\dfrac{\partial L}{\partial z_i}=P_i-y_i$ | the scores (Q19) |
+| Sigmoid + cross-entropy | $\dfrac{\partial L}{\partial z}=\delta=\hat y-y$ | the output error (Q25) |
+| A weight | $\dfrac{\partial L}{\partial w}=\delta\times\text{input of that weight}$ | the weight update |
+
+**Then always:** new value $=$ old value $-\,\eta\times$ gradient.
+
+**Negative gradient:** the value goes **up**. **Positive gradient:** it goes **down**.
+
+</div></details>
+
 **Last look:** the [formulas page](formulas.html).
 
 **If time is short:** do only the questions marked **First** in the seven 🔴 parts, and Q35. That covers the whole last makeup paper, plus softmax, counting parameters and overfitting.
